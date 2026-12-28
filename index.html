@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hola Mel</title>
 <meta name="claude:search" content="Invitación interactiva para salir a comer el miércoles 30 en Quito, contada como un paseo nocturno en escenas a pantalla completa. Se sube a un carro, se elige entre Ananké y Sinners, se tocan platos dibujados sobre la mesa, se arrastra la luna para poner la hora y sale una postal con un mensaje para copiar. Como un minijuego ilustrado.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@500;700&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#fff4df;--luz:#ffd057;--osc:#0a2430;--coral:#f4694a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--osc);color:var(--ink);font:500 18px/1.4 Figtree,system-ui,sans-serif;overflow:hidden}
-h1,h2,.gr{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1,h2,.gr{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.12;letter-spacing:.01em;margin:0}
 p{margin:0}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .btn{min-height:54px;padding:0 30px;border-radius:99px;background:var(--luz);color:#2a1712;font-weight:700;font-size:19px;box-shadow:0 5px 0 #b8781c;transition:transform .12s,box-shadow .12s}
@@ -34,30 +34,34 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #mundo #luna{inset:auto;width:86px;height:86px;margin:-43px;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fffbe8 40%,#f3dba3);box-shadow:0 0 60px 14px #ffe9b066;left:84%;top:8%;transition:left .5s,top .5s}
 #luna::after{content:"";position:absolute;left:46px;top:42px;width:18px;height:15px;border-radius:50%;background:#e8cb8c;box-shadow:-24px 12px 0 -3px #e8cb8c,-10px -20px 0 -4px #e8cb8c}
 .arr #luna{transition:none}
-#inicio{--d:clamp(140px,min(50vw,29vh),320px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden;background:repeating-linear-gradient(90deg,#0000 0 118px,#0004 118px 122px),radial-gradient(circle at 50% 48%,#7a4526,#3b1c18 52%,#1d0d0b)}
-#inicio>:not(.pl){position:relative;z-index:1}
-#inicio h1{font-size:clamp(58px,11vw,116px);text-shadow:0 5px 0 #160907,0 0 34px #160907}
-#inicio h2{font-size:clamp(25px,4vw,42px);color:var(--luz);margin:12px auto 0;max-width:15em;transform:rotate(-2deg);text-shadow:0 3px 0 #160907,0 0 24px #160907}
-#inicio p{font-size:20px;margin:16px 0 20px;text-shadow:0 1px 8px #160907}
-.pl{position:absolute;width:var(--d);height:var(--d);transition:transform .75s cubic-bezier(.6,0,.9,.5)}
-.pl svg{display:block;width:100%;height:100%;overflow:visible;animation:gira 7s ease-in-out infinite alternate}
-@keyframes gira{from{rotate:-7deg}to{rotate:7deg}}
-#pa{left:-9%;top:-3%}#pb{right:-11%;top:3%}#pc{left:-12%;bottom:3%}#pd{right:-8%;bottom:-3%}
-@media(min-aspect-ratio:1/1){#inicio{--d:min(29vw,47vh)}#pa{left:-3%;top:-6%}#pb{right:-4%;top:-2%}#pc{left:-4%;bottom:-3%}#pd{right:-2%;bottom:-7%}}
-.va #pa{transform:translate(-120%,-90%)}.va #pb{transform:translate(120%,-90%)}.va #pc{transform:translate(-120%,90%)}.va #pd{transform:translate(120%,90%)}
+#inicio{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden;background:#140a08}
+#inicio>:not(#muro){position:relative;z-index:2}
+#inicio::before{content:"";position:absolute;z-index:1;inset:0;background:radial-gradient(ellipse 95% 48% at 50% 50%,#140a08f2 35%,#140a08a6 75%,#140a0833)}
+#muro{position:absolute;inset:-14%;display:flex;gap:12px;transform:rotate(-7deg);transition:transform .8s cubic-bezier(.6,0,.9,.5),opacity .7s}
+#muro div{flex:1;display:flex;flex-direction:column;align-self:flex-start;animation:sube 70s linear infinite}
+#muro div:nth-child(even){animation-direction:reverse;animation-duration:85s}
+#muro i{display:block;margin-bottom:12px;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#3b1c18}
+#muro i:nth-child(3n+2){aspect-ratio:4/5}
+#muro img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}#muro img.si{opacity:1}
+@keyframes sube{to{transform:translateY(-50%)}}
+.va #muro{transform:rotate(-7deg) scale(1.35);opacity:0}
+#inicio h1{font-size:clamp(80px,22vw,190px);line-height:1;white-space:nowrap}
+#inicio h2{font:700 clamp(23px,3.4vw,36px)/1.2 Figtree,system-ui,sans-serif;letter-spacing:0;color:var(--luz);margin:14px auto 0;max-width:13em}
+#inicio p{font-size:19px;margin:10px 0 24px}
+@media(max-aspect-ratio:1/1){#muro div:nth-child(n+4){display:none}}
 </style>
 <div id="mundo" aria-hidden="true"><div id="nocheC"></div><svg id="est" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMin slice"></svg><div id="luna"></div><svg id="quito" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice"></svg></div>
 <section class="paso ya" id="inicio">
 <h1>Hola, Mel</h1><h2>Tengo una mega súper idea para el miércoles</h2><p>Mira, te tengo esto.</p>
 <button class="btn" id="carro" type="button">¿Te subes?</button>
-<div class="pl" id="pa" aria-hidden="true"></div><div class="pl" id="pb" aria-hidden="true"></div><div class="pl" id="pc" aria-hidden="true"></div><div class="pl" id="pd" aria-hidden="true"></div>
+<div id="muro" aria-hidden="true"></div>
 </section>
 <style>
 #cruce{background:var(--osc)}
 .mitad{position:absolute;overflow:hidden;transition:transform .5s}
 .mitad svg{position:absolute;inset:0;width:100%;height:100%}
 .mitad span{position:absolute;text-align:left;text-shadow:0 2px 10px #000b}
-.mitad .gr{display:block;font-size:clamp(42px,8vw,84px);text-shadow:0 4px 0 #0a2430}
+.mitad .gr{display:block;font-size:clamp(42px,8vw,84px);text-shadow:0 2px 14px #000b}
 .real,.logo img{opacity:0;transition:opacity .4s}.real.si,.logo img.si{opacity:1}
 .logo{display:none;position:relative;flex:none;width:92px;height:92px;border-radius:50%;overflow:hidden;background:#120b08;box-shadow:0 0 0 3px #fff4df,0 6px 18px #000a}
 .logo:has(.si){display:block}
@@ -94,12 +98,12 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #mesa.sinners{background:#3b1c18}
 #mesa::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 118px,#0003 118px 122px),radial-gradient(circle at 50% 45%,#ffd05759,#0000 65%)}
 #mesa>*{position:relative}
-#mesa h2{font-size:clamp(26px,6vw,54px);text-align:center;padding:0 46px}
+#mesa h2{font-size:clamp(32px,6vw,58px);text-align:center;padding:0 46px}
 #mesa header p{text-align:center;padding:0 50px;font-weight:700;margin-top:4px;color:#ffe3a1}
 #platos{flex:1;min-height:0;width:100%;max-width:980px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px;margin:10px 0}
 #platos button{display:flex;flex-direction:column;align-items:center;min-height:0;font-weight:700;font-size:16px;line-height:1.15}
 #platos svg{flex:1;min-height:0;width:100%;overflow:visible;transition:transform .35s cubic-bezier(.3,1.9,.5,1)}
-svg:has(.foto.si) .dib{opacity:0}#inicio .halo{display:none}.foto{opacity:0;transition:opacity .3s}.foto.si{opacity:1}
+svg:has(.foto.si) .dib{opacity:0}.foto{opacity:0;transition:opacity .3s}.foto.si{opacity:1}
 #platos .halo{opacity:0;transition:opacity .25s}
 #platos button[aria-pressed=true] svg{transform:rotate(-10deg) scale(1.1)}
 #platos button[aria-pressed=true] .halo{opacity:1}
@@ -114,7 +118,7 @@ svg:has(.foto.si) .dib{opacity:0}#inicio .halo{display:none}.foto{opacity:0;tran
 <section class="paso" id="mesa"><header><h2 id="mt"></h2><p id="mh"></p><a class="mapa" id="mapa1" target="_blank" rel="noopener">Ver el lugar en el mapa</a></header><div id="platos"></div><button class="btn" id="aluna" type="button">Falta la hora</button></section>
 <style>
 #cuando{touch-action:none;cursor:grab;text-align:center;user-select:none;-webkit-user-select:none}
-#cuando h2{position:absolute;left:0;right:0;top:46%;font-size:clamp(34px,9.6vw,92px);text-shadow:0 4px 0 #0a2430,0 0 30px #0a2430;pointer-events:none}
+#cuando h2{position:absolute;left:0;right:0;top:46%;font-size:clamp(48px,13vw,110px);text-shadow:0 2px 22px #0a2430;pointer-events:none}
 #cuando p{position:absolute;left:0;right:0;top:41%;font-size:20px;text-shadow:0 1px 8px #0a2430;pointer-events:none}
 #cuando h3{position:absolute;left:0;right:0;top:18px;font-size:clamp(25px,5vw,42px);padding:0 50px;pointer-events:none}
 #arco{position:absolute;inset:0;pointer-events:none}
@@ -133,7 +137,7 @@ svg:has(.foto.si) .dib{opacity:0}#inicio .halo{display:none}.foto{opacity:0;tran
 @keyframes cae{from{transform:translateY(-70vh) rotate(14deg)}}
 #foto{position:relative;height:min(40vh,320px);overflow:hidden}
 #foto svg{width:100%;height:100%;display:block}
-#foto b{position:absolute;left:14px;top:10px;font-size:40px;color:#fff4df;text-shadow:0 3px 0 #0a2430}
+#foto b{position:absolute;left:14px;top:10px;font-size:40px;color:#fff4df;text-shadow:0 2px 14px #000c}
 #txt{padding:14px 8px 0;font-size:19px}#txt b{display:block;font-size:26px;margin-bottom:4px}
 .fila{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
 #otra{min-height:48px;padding:0 14px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 6px #0a2430}
@@ -226,7 +230,10 @@ const c=lista(st.mesa.map(i=>st.lugar==='sinners'?l.p[i][0]:l.p[i][0].toLowerCas
 msg=`Teo, miércoles 30, ${hora()} ${parte()}, en ${l.n}. Se me antoja: ${c}.`;
 $('txt').innerHTML=`<b class="gr">Miércoles 30, ${hora()}</b>Con ${c}. Yo pongo el carro. Teo`;
 $('copy').textContent='Copiar para Teo'}
-for(const [i,n] of [['pa',0],['pb',3],['pc',4],['pd',2]]){const x=L.sinners.p[n];$(i).innerHTML=dibujo(x[1],x[2])}
+// mural de la portada: platos de los dos lugares
+const MU=['e3882b0b-736a-4c2d-8c20-633fee83927d-1676667599491','496f676c-7ee5-44a4-b7ea-6af6759a6ff0-1676667377203','e48ba281-5f21-438d-87a2-1c9ecae8437d-1676668708759','2ffddf96-4586-4c82-89fe-8363bf0503d9-1676667142177','e359e9ef-d76b-45fe-ae59-a94cf4043cba-1676667656450','a00fd1b4-4e67-4632-b2a7-fc654da70d58-1676667312649','dd3fcd82-041c-4928-8fef-19837192c553-1684183057089','dfee5553-cdbc-4a89-a6da-59f5bab00b20-1676667449601','afa417f4-32a6-4623-9265-43d7468023c4-1676667709448','da32fe2a-e495-45ab-b332-597a718e5351-1676667248198','e3d8c39f-dd1b-4b15-bd5a-8d60b473d034-1676668503200','ca6de74c-04d7-47b2-9ab9-5e8de0cbe2f1-1676667544307'].map(rp);
+MU.splice(4,0,[LOCAL.ananke[1]]);MU.splice(9,0,[V+'12/IMAGEN-1.webp']);MU.push([U+'fa4e2fd5ca56d35741f97c3061c75f8b/f6deb0afc24fee6f4bd31a35e6bcbd47.jpeg']);
+$('muro').innerHTML=[0,1,2,3,4,5].map(c=>{const l=[0,1,2,3,4].map(i=>'<i>'+foto('',MU[(c+i*3+(c>2?i+1:0))%MU.length])+'</i>').join('');return'<div>'+l+l+'</div>'}).join('');
 const ir=p=>{st.paso=p;pinta()};
 $('ma').insertAdjacentHTML('afterbegin',esc('ananke'));$('ms').insertAdjacentHTML('afterbegin',esc('sinners'));
 for(const [i,k] of [['ma','ananke'],['ms','sinners']])$(i).querySelector('span').insertAdjacentHTML('afterbegin','<i class="logo">'+foto(k==='ananke'?'la':'ls',LOGO[k])+'</i>');
