@@ -34,23 +34,23 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #mundo #luna{inset:auto;width:86px;height:86px;margin:-43px;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fffbe8 40%,#f3dba3);box-shadow:0 0 60px 14px #ffe9b066;left:84%;top:8%;transition:left .5s,top .5s}
 #luna::after{content:"";position:absolute;left:46px;top:42px;width:18px;height:15px;border-radius:50%;background:#e8cb8c;box-shadow:-24px 12px 0 -3px #e8cb8c,-10px -20px 0 -4px #e8cb8c}
 .arr #luna{transition:none}
-#inicio{text-align:center;padding:max(9vh,58px) 20px 0}
-@media(max-aspect-ratio:1/1){#inicio{padding-top:max(15vh,112px)}}
-#inicio h2{font-size:clamp(25px,4.2vw,42px);color:var(--luz);margin:14px auto 0;max-width:15em;transform:rotate(-2deg);text-shadow:0 3px 0 #0a2430}
-#inicio h1{font-size:clamp(56px,12vw,108px);text-shadow:0 5px 0 #0a243099}
-#inicio p{font-size:19px;margin:16px auto 0;max-width:24em;text-shadow:0 1px 8px #0a2430}
-#carro{position:absolute;left:50%;bottom:3.5%;width:min(270px,62vw);transform:translateX(-50%);transition:transform 1s cubic-bezier(.6,0,.9,.5)}
-#carro svg{display:block;width:100%;overflow:visible}
-#carro .c{animation:v .5s infinite alternate}
-@keyframes v{to{transform:translateY(-2px)}}
-#carro b{position:absolute;left:50%;top:-58px;transform:translateX(-50%);white-space:nowrap;background:var(--luz);color:#2a1712;padding:9px 20px;border-radius:99px;font-size:19px}
-#carro b::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:solid transparent;border-width:10px 9px 0;border-top-color:var(--luz)}
-#carro.va{transform:translateX(130vw)}#carro.va b{opacity:0}
+#inicio{--d:clamp(140px,min(50vw,29vh),320px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden;background:repeating-linear-gradient(90deg,#0000 0 118px,#0004 118px 122px),radial-gradient(circle at 50% 48%,#7a4526,#3b1c18 52%,#1d0d0b)}
+#inicio>:not(.pl){position:relative;z-index:1}
+#inicio h1{font-size:clamp(58px,11vw,116px);text-shadow:0 5px 0 #160907,0 0 34px #160907}
+#inicio h2{font-size:clamp(25px,4vw,42px);color:var(--luz);margin:12px auto 0;max-width:15em;transform:rotate(-2deg);text-shadow:0 3px 0 #160907,0 0 24px #160907}
+#inicio p{font-size:20px;margin:16px 0 20px;text-shadow:0 1px 8px #160907}
+.pl{position:absolute;width:var(--d);height:var(--d);transition:transform .75s cubic-bezier(.6,0,.9,.5)}
+.pl svg{display:block;width:100%;height:100%;overflow:visible;animation:gira 7s ease-in-out infinite alternate}
+@keyframes gira{from{rotate:-7deg}to{rotate:7deg}}
+#pa{left:-9%;top:-3%}#pb{right:-11%;top:3%}#pc{left:-12%;bottom:3%}#pd{right:-8%;bottom:-3%}
+@media(min-aspect-ratio:1/1){#inicio{--d:min(29vw,47vh)}#pa{left:-3%;top:-6%}#pb{right:-4%;top:-2%}#pc{left:-4%;bottom:-3%}#pd{right:-2%;bottom:-7%}}
+.va #pa{transform:translate(-120%,-90%)}.va #pb{transform:translate(120%,-90%)}.va #pc{transform:translate(-120%,90%)}.va #pd{transform:translate(120%,90%)}
 </style>
 <div id="mundo" aria-hidden="true"><div id="nocheC"></div><svg id="est" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMin slice"></svg><div id="luna"></div><svg id="quito" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice"></svg></div>
 <section class="paso ya" id="inicio">
 <h1>Hola, Mel</h1><h2>Tengo una mega súper idea para el miércoles</h2><p>Mira, te tengo esto.</p>
-<button id="carro" type="button" aria-label="Súbete"><b>¿Te subes?</b><svg viewBox="0 0 270 120" aria-hidden="true"><path fill="#ffe9a0" opacity=".35" d="M250 66l120-22v66l-120-26z"/><ellipse cx="135" cy="112" rx="122" ry="7" fill="#04141d" opacity=".6"/><g class="c"><path fill="#f4694a" d="M14 92V72q0-14 18-17l28-5 24-29q7-8 18-8h64q12 0 20 8l25 28 32 7q17 4 17 19v17z"/><path fill="#c9432b" d="M14 80h246v12H14z"/><path fill="#fff4df" d="M14 76h246v5H14z"/><path fill="#bfe6ea" d="M76 50l19-24q4-4 9-4h28v28zM141 22h27q7 0 11 5l20 23h-58z"/><path fill="#e8f8f8" d="M96 28l10-6h10L92 50H78zM152 22h10l-14 28h-7z"/><circle cx="111" cy="38" r="9" fill="#3a221c"/><path fill="#3a221c" d="M99 50q2-9 12-9t12 9z"/><path fill="#ffe9a0" d="M246 60q14 3 14 13h-12z"/><path fill="#8c2616" d="M14 64h10v10H14z"/><path stroke="#c9432b" stroke-width="2" d="M137 52v24"/><path stroke="#fff4df" stroke-width="4" stroke-linecap="round" d="M146 60h10"/></g><g fill="#14100f"><circle cx="66" cy="92" r="20"/><circle cx="210" cy="92" r="20"/></g><g fill="#d9d2c4"><circle cx="66" cy="92" r="9"/><circle cx="210" cy="92" r="9"/></g></svg></button>
+<button class="btn" id="carro" type="button">¿Te subes?</button>
+<div class="pl" id="pa" aria-hidden="true"></div><div class="pl" id="pb" aria-hidden="true"></div><div class="pl" id="pc" aria-hidden="true"></div><div class="pl" id="pd" aria-hidden="true"></div>
 </section>
 <style>
 #cruce{background:var(--osc)}
@@ -99,7 +99,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #platos{flex:1;min-height:0;width:100%;max-width:980px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px;margin:10px 0}
 #platos button{display:flex;flex-direction:column;align-items:center;min-height:0;font-weight:700;font-size:16px;line-height:1.15}
 #platos svg{flex:1;min-height:0;width:100%;overflow:visible;transition:transform .35s cubic-bezier(.3,1.9,.5,1)}
-svg:has(.foto.si) .dib{opacity:0}.foto{opacity:0;transition:opacity .3s}.foto.si{opacity:1}
+svg:has(.foto.si) .dib{opacity:0}#inicio .halo{display:none}.foto{opacity:0;transition:opacity .3s}.foto.si{opacity:1}
 #platos .halo{opacity:0;transition:opacity .25s}
 #platos button[aria-pressed=true] svg{transform:rotate(-10deg) scale(1.1)}
 #platos button[aria-pressed=true] .halo{opacity:1}
@@ -209,13 +209,14 @@ const parte=()=>st.h<2?'de la tarde':'de la noche';
 const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
 const orden=['inicio','cruce','mesa','cuando','final'];
 const an=['pizza','papas','lasana','canelazo','vino','chocolate'];L.ananke.p.forEach((x,i)=>x[2]=['fotos/ananke-'+an[i]+'.jpg']);
+const dibujo=(d,q)=>`<svg viewBox="0 0 200 200" aria-hidden="true"><circle class="halo" cx="100" cy="100" r="98" fill="#ffd057"/><ellipse cx="104" cy="112" rx="86" ry="82" fill="#0005"/><g class="dib">${d}</g>${q?`<g class="foto"><clipPath id="rd"><circle cx="100" cy="100" r="82"/></clipPath><circle cx="100" cy="100" r="88" fill="#fff4df"/><image href="${q[0]}" data-s="${q.join('|')}" x="17" y="17" width="166" height="166" preserveAspectRatio="xMidYMid slice" clip-path="url(#rd)" onload="this.parentNode.classList.add('si')" onerror="otraFoto(this)"/></g>`:''}</svg>`;
 let dib='',movio=false;
 $('arco').innerHTML=Array.from({length:7},(_,i)=>{const f=i/6,p=`left:${14+f*72}%;top:${31-Math.sin(f*Math.PI)*17}%`;return `<i style="${p}"></i>`+(i%2?'':`<b style="${p}">${6+i/2}:00</b>`)}).join('');
 function luna(){document.body.classList.toggle('guia',st.paso==='cuando'&&!movio);const f=st.h/6,c=st.paso==='cuando'||st.paso==='final';$('luna').style.left=c?14+f*72+'%':'';$('luna').style.top=c?31-Math.sin(f*Math.PI)*17+'%':'';$('nocheC').style.opacity=c?.1+f*.9:'';$('hora').value=st.h;$('hora').setAttribute('aria-valuetext',hora()+' '+parte());$('hl').textContent=hora()+' '+parte()}
 function pinta(){const l=L[st.lugar];
 for(const p of orden){const y=p===st.paso;$(p).classList.toggle('ya',y);$(p).inert=!y}
 if(dib!==st.lugar){dib=st.lugar;$('mesa').className='paso '+st.lugar+(st.paso==='mesa'?' ya':'');$('mt').textContent='¿Qué se te antoja?';$('mh').textContent=l.h;$('mapa1').href=$('mapa2').href='https://www.google.com/maps/search/?api=1&query='+l.m;
-$('platos').innerHTML=l.p.map(([n,d,q],i)=>`<button type="button" id="p${i}"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="halo" cx="100" cy="100" r="98" fill="#ffd057"/><ellipse cx="104" cy="112" rx="86" ry="82" fill="#0005"/><g class="dib">${d}</g>${q?`<g class="foto"><clipPath id="rd"><circle cx="100" cy="100" r="82"/></clipPath><circle cx="100" cy="100" r="88" fill="#fff4df"/><image href="${q[0]}" data-s="${q.join('|')}" x="17" y="17" width="166" height="166" preserveAspectRatio="xMidYMid slice" clip-path="url(#rd)" onload="this.parentNode.classList.add('si')" onerror="otraFoto(this)"/></g>`:''}</svg><span>${n}</span></button>`).join('');
+$('platos').innerHTML=l.p.map(([n,d,q],i)=>`<button type="button" id="p${i}">${dibujo(d,q)}<span>${n}</span></button>`).join('');
 [...$('platos').children].forEach((b,i)=>b.onclick=()=>{st.mesa=st.mesa.includes(i)?st.mesa.filter(x=>x!==i):[...st.mesa,i];pinta()});
 $('foto').innerHTML=esc(st.lugar)+`<b class="gr">${l.n}</b>`}
 [...$('platos').children].forEach((b,i)=>b.setAttribute('aria-pressed',st.mesa.includes(i)));
@@ -225,10 +226,11 @@ const c=lista(st.mesa.map(i=>st.lugar==='sinners'?l.p[i][0]:l.p[i][0].toLowerCas
 msg=`Teo, miércoles 30, ${hora()} ${parte()}, en ${l.n}. Se me antoja: ${c}.`;
 $('txt').innerHTML=`<b class="gr">Miércoles 30, ${hora()}</b>Con ${c}. Yo pongo el carro. Teo`;
 $('copy').textContent='Copiar para Teo'}
+for(const [i,n] of [['pa',0],['pb',3],['pc',4],['pd',2]]){const x=L.sinners.p[n];$(i).innerHTML=dibujo(x[1],x[2])}
 const ir=p=>{st.paso=p;pinta()};
 $('ma').insertAdjacentHTML('afterbegin',esc('ananke'));$('ms').insertAdjacentHTML('afterbegin',esc('sinners'));
 for(const [i,k] of [['ma','ananke'],['ms','sinners']])$(i).querySelector('span').insertAdjacentHTML('afterbegin','<i class="logo">'+foto(k==='ananke'?'la':'ls',LOGO[k])+'</i>');
-$('carro').onclick=()=>{$('carro').classList.add('va');setTimeout(()=>{ir('cruce');setTimeout(()=>$('carro').classList.remove('va'),700)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:800)};
+$('carro').onclick=()=>{$('inicio').classList.add('va');setTimeout(()=>{ir('cruce');setTimeout(()=>$('inicio').classList.remove('va'),700)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:800)};
 const elige=k=>()=>{if(st.lugar!==k){st.lugar=k;st.mesa=[]}ir('mesa')};
 $('ma').onclick=elige('ananke');$('ms').onclick=elige('sinners');
 $('aluna').onclick=()=>ir('cuando');$('apostal').onclick=()=>ir('final');$('otra').onclick=()=>ir('cruce');
