@@ -27,6 +27,8 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 <style>
 #mundo,#mundo>*{position:absolute;inset:0}
 #mundo{overflow:hidden;background:linear-gradient(#17556a,#e9785a 68%)}
+#diaC{background:linear-gradient(#2b86ad,#f5b27c 72%);opacity:0;transition:opacity .4s}
+#mundo #luna.sol{background:radial-gradient(circle at 40% 38%,#fff3b8,#ffc33d 70%);box-shadow:0 0 70px 24px #ffd05788}#luna.sol::after{opacity:0}
 #nocheC{background:linear-gradient(#04141d,#17475a 75%);opacity:.45;transition:opacity .4s}
 #mundo svg{width:100%;height:100%;display:block}
 #est circle{animation:t 3s infinite alternate}
@@ -50,7 +52,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #inicio p{font-size:19px;margin:10px 0 24px}
 @media(max-aspect-ratio:1/1){#muro div:nth-child(n+4){display:none}}
 </style>
-<div id="mundo" aria-hidden="true"><div id="nocheC"></div><svg id="est" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMin slice"></svg><div id="luna"></div><svg id="quito" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice"></svg></div>
+<div id="mundo" aria-hidden="true"><div id="diaC"></div><div id="nocheC"></div><svg id="est" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMin slice"></svg><div id="luna"></div><svg id="quito" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice"></svg></div>
 <section class="paso ya" id="inicio">
 <h1>Hola, Mel</h1><h2>Tengo una mega súper idea para el miércoles</h2><p>Mira, te tengo esto.</p>
 <button class="btn" id="carro" type="button">¿Te subes?</button>
@@ -129,7 +131,7 @@ svg:has(.foto.si) .dib{opacity:0}.foto{opacity:0;transition:opacity .3s}.foto.si
 #hora{position:absolute;opacity:0;width:1px;height:1px;left:50%;top:20%;pointer-events:none}
 #cuando .btn{position:absolute;left:50%;bottom:7%;translate:-50%;white-space:nowrap}
 </style>
-<section class="paso" id="cuando"><h3 class="gr">Selecciona la hora</h3><div id="arco" aria-hidden="true"></div><p>Desliza la luna hacia los lados</p><h2 id="hl"></h2><input id="hora" type="range" min="0" max="6" step="1" aria-label="Hora"><button class="btn" id="apostal" type="button">Listo, a esta hora</button></section>
+<section class="paso" id="cuando"><h3 class="gr">Selecciona la hora</h3><div id="arco" aria-hidden="true"></div><p id="guia"></p><h2 id="hl"></h2><input id="hora" type="range" min="0" max="6" step="1" aria-label="Hora"><button class="btn" id="apostal" type="button">Listo, a esta hora</button></section>
 <style>
 #final{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:20px}
 #postal{width:min(400px,84vw);background:#fff4df;color:#2a1712;padding:12px 12px 20px;transform:rotate(-3deg);box-shadow:0 18px 50px #0009;border-radius:4px}
@@ -193,33 +195,34 @@ p:pz('#ffcf5a',pts([[72,70],[126,66],[64,122],[136,126],[100,104]],([x,y])=>`<pa
 a:plato('#33434a')+alita(76,72,-20)+alita(130,86,50)+alita(74,122,200)+alita(122,136,140)+`<circle cx="102" cy="102" r="21" fill="#fff4df"/><circle cx="102" cy="102" r="15" fill="#f7e9b8"/>`,
 c:vaso('#f5a623','#ffd36b',`<path fill="#fff8e8" d="M50 96q-4-22 18-26 10-18 30-8 22-6 28 14 18 8 10 26 6 20-14 26-10 16-28 8-20 8-28-10-20-8-16-30z"/><g fill="#eadfc4"><circle cx="78" cy="92" r="6"/><circle cx="106" cy="84" r="8"/><circle cx="94" cy="116" r="7"/><circle cx="118" cy="110" r="5"/></g>`,'#cfe3e4')};
 const L={
-ananke:{n:'Ananké',h:'De 6 de la tarde a 11 de la noche',m:'Anank%C3%A9%20Gu%C3%A1pulo%20Quito&query_place_id=ChIJW4ODKgua1ZER8CJVpzI_OK8',p:[
+ananke:{n:'Ananké',b:5,h:'De 5 de la tarde a 11 de la noche',m:'Anank%C3%A9%20Gu%C3%A1pulo%20Quito&query_place_id=ChIJW4ODKgua1ZER8CJVpzI_OK8',p:[
 ['Pizza a la leña',pz('#ffd465',pts([[70,66],[128,70],[62,118],[104,140],[142,120],[102,98]],([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="#cf3f2b"/><circle cx="${x-3}" cy="${y-3}" r="5" fill="#e8694f"/>`)+hoja(98,58,20)+hoja(82,96,-40)+hoja(128,98,60))],
 ['Papas guapuleñas',plato('#c4633f')+papas(100,100,26)+`<path fill="#ffe28a" opacity=".9" d="M62 82q20-24 44-8 26-10 36 14 12 26-14 34-10 20-34 8-30 6-32-20-8-16 0-28z"/>`+pts([[80,90],[112,84],[126,108],[92,118]],([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#5fa043"/><circle cx="${x+12}" cy="${y+6}" r="5" fill="#cf3f2b"/>`)],
 ['Lasaña de carne',plato()+`<path fill="#8f2a18" d="M56 60h92v84H56z"/><path fill="#cf4a2b" d="M52 56h92v82H52z"/><path fill="#ffd98a" d="M58 60h80l2 60q-10 12-20 2-10 16-24 0-14 12-22-2-10 6-16-4z"/><path fill="#d98a3d" opacity=".6" d="M72 74q14-8 24 2-10 12-24-2zM106 92q12-10 24 2-12 10-24-2z"/>`+hoja(96,84,30)+hoja(110,78,-30)],
 ['Canelazo guapuleño',vaso('#e8902e','#ffbe66',`<path stroke="#7a3f1d" stroke-width="13" stroke-linecap="round" d="M66 128l72-56"/><path stroke="#a5602f" stroke-width="4" stroke-linecap="round" d="M66 125l70-55"/>`)],
 ['Vino hervido',vaso('#7a1526','#a83248',naranja(108,112)+`<path fill="#3a1a10" d="M66 92l8-10 4 10 10-2-6 9 6 9-10-2-4 10-8-10-10 1 6-8-6-8z"/>`,'#d6dfe0')],
 ['Pizza de chocolate',pz('#5a2c1a',`<path fill="none" stroke="#8a4a2c" stroke-width="7" stroke-linecap="round" d="M48 84q20-24 40 0t40 0 24 0M46 118q20-24 40 0t40 0 26 0"/>`+pts([[74,64],[122,60],[100,102],[68,140],[132,136]],([x,y])=>`<path fill="#e63b4a" d="M${x} ${y+13}q-17-12-11-22 5-4 11 0 6-4 11 0 6 10-11 22z"/><path fill="#5fa043" d="M${x-7} ${y-10}h14l-7 6z"/>`))]]},
-sinners:{n:'Sinners',h:'De 3 de la tarde a 11:30 de la noche',m:'Sinners%20Microcervecer%C3%ADa%20Pradera%20Quito&query_place_id=ChIJJcxjLnCa1ZER_Mir6EL371E',p:[
+sinners:{n:'Sinners',b:4,h:'De 3 de la tarde a 11:30 de la noche',m:'Sinners%20Microcervecer%C3%ADa%20Pradera%20Quito&query_place_id=ChIJJcxjLnCa1ZER_Mir6EL371E',p:[
 ['Dark Soul Burger',DB.b,rp('e3882b0b-736a-4c2d-8c20-633fee83927d-1676667599491')],
 ['Bacon Cheese Burger',DB.b,rp('e359e9ef-d76b-45fe-ae59-a94cf4043cba-1676667656450')],
 ['Alitas',DB.a,rp('e48ba281-5f21-438d-87a2-1c9ecae8437d-1676668708759')],
 ['Pizza Carnívora',DB.p,rp('496f676c-7ee5-44a4-b7ea-6af6759a6ff0-1676667377203')],
 ['Pizza Margarita',DB.p,rp('dfee5553-cdbc-4a89-a6da-59f5bab00b20-1676667449601')],
 ['Capuccino Sweet Stout',DB.c,rp('3b218593-583e-41d4-be6c-a38356dd3c42-1676669293345')]]}};
-let st={paso:'inicio',lugar:'ananke',mesa:[],h:2},msg='';
-const hora=()=>{const m=st.h*30;return 6+Math.floor(m/60)+':'+(m%60?'30':'00')};
-const parte=()=>st.h<2?'de la tarde':'de la noche';
+let st={paso:'inicio',lugar:'ananke',mesa:[],h:1},msg='';
+const t=()=>L[st.lugar].b+st.h/2;
+const hora=()=>{const m=st.h*30;return L[st.lugar].b+Math.floor(m/60)+':'+(m%60?'30':'00')};
+const parte=()=>t()<7?'de la tarde':'de la noche';
 const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
 const orden=['inicio','cruce','mesa','cuando','final'];
 const an=['pizza','papas','lasana','canelazo','vino','chocolate'];L.ananke.p.forEach((x,i)=>x[2]=['fotos/ananke-'+an[i]+'.jpg']);
 const dibujo=(d,q)=>`<svg viewBox="0 0 200 200" aria-hidden="true"><circle class="halo" cx="100" cy="100" r="98" fill="#ffd057"/><ellipse cx="104" cy="112" rx="86" ry="82" fill="#0005"/><g class="dib">${d}</g>${q?`<g class="foto"><clipPath id="rd"><circle cx="100" cy="100" r="82"/></clipPath><circle cx="100" cy="100" r="88" fill="#fff4df"/><image href="${q[0]}" data-s="${q.join('|')}" x="17" y="17" width="166" height="166" preserveAspectRatio="xMidYMid slice" clip-path="url(#rd)" onload="this.parentNode.classList.add('si')" onerror="otraFoto(this)"/></g>`:''}</svg>`;
 let dib='',movio=false;
-$('arco').innerHTML=Array.from({length:7},(_,i)=>{const f=i/6,p=`left:${14+f*72}%;top:${31-Math.sin(f*Math.PI)*17}%`;return `<i style="${p}"></i>`+(i%2?'':`<b style="${p}">${6+i/2}:00</b>`)}).join('');
-function luna(){document.body.classList.toggle('guia',st.paso==='cuando'&&!movio);const f=st.h/6,c=st.paso==='cuando'||st.paso==='final';$('luna').style.left=c?14+f*72+'%':'';$('luna').style.top=c?31-Math.sin(f*Math.PI)*17+'%':'';$('nocheC').style.opacity=c?.1+f*.9:'';$('hora').value=st.h;$('hora').setAttribute('aria-valuetext',hora()+' '+parte());$('hl').textContent=hora()+' '+parte()}
+
+function luna(){document.body.classList.toggle('guia',st.paso==='cuando'&&!movio);const f=st.h/6,c=st.paso==='cuando'||st.paso==='final';$('luna').style.left=c?14+f*72+'%':'';$('luna').style.top=c?31-Math.sin(f*Math.PI)*17+'%':'';const k=v=>Math.max(0,Math.min(1,v)),sol=t()<6;$('nocheC').style.opacity=c?k((t()-5.5)/2):'';$('diaC').style.opacity=c?k((6.5-t())/1.5):0;$('est').style.opacity=c?k(t()-5.5):1;$('luna').classList.toggle('sol',c&&sol);$('guia').textContent='Desliza '+(sol?'el sol':'la luna')+' hacia los lados';$('hora').value=st.h;$('hora').setAttribute('aria-valuetext',hora()+' '+parte());$('hl').textContent=hora()+' '+parte()}
 function pinta(){const l=L[st.lugar];
 for(const p of orden){const y=p===st.paso;$(p).classList.toggle('ya',y);$(p).inert=!y}
-if(dib!==st.lugar){dib=st.lugar;$('mesa').className='paso '+st.lugar+(st.paso==='mesa'?' ya':'');$('mt').textContent='¿Qué se te antoja?';$('mh').textContent=l.h;$('mapa1').href=$('mapa2').href='https://www.google.com/maps/search/?api=1&query='+l.m;
+if(dib!==st.lugar){dib=st.lugar;$('arco').innerHTML=Array.from({length:7},(_,i)=>{const f=i/6,p=`left:${14+f*72}%;top:${31-Math.sin(f*Math.PI)*17}%`;return `<i style="${p}"></i>`+(i%2?'':`<b style="${p}">${L[st.lugar].b+i/2}:00</b>`)}).join('');$('mesa').className='paso '+st.lugar+(st.paso==='mesa'?' ya':'');$('mt').textContent='¿Qué se te antoja?';$('mh').textContent=l.h;$('mapa1').href=$('mapa2').href='https://www.google.com/maps/search/?api=1&query='+l.m;
 $('platos').innerHTML=l.p.map(([n,d,q],i)=>`<button type="button" id="p${i}">${dibujo(d,q)}<span>${n}</span></button>`).join('');
 [...$('platos').children].forEach((b,i)=>b.onclick=()=>{st.mesa=st.mesa.includes(i)?st.mesa.filter(x=>x!==i):[...st.mesa,i];pinta()});
 $('foto').innerHTML=esc(st.lugar)+`<b class="gr">${l.n}</b>`}
