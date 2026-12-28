@@ -58,9 +58,13 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .mitad svg{position:absolute;inset:0;width:100%;height:100%}
 .mitad span{position:absolute;text-align:left;text-shadow:0 2px 10px #000b}
 .mitad .gr{display:block;font-size:clamp(42px,8vw,84px);text-shadow:0 4px 0 #0a2430}
+.real,.logo{opacity:0;transition:opacity .4s}.real.si,.logo.si{opacity:1}
+.logo{display:none}.logo.si{display:block;width:clamp(112px,17vw,190px);height:clamp(84px,12vw,136px);object-fit:contain;padding:10px;margin-bottom:8px;border-radius:14px;background:#c24a30;box-shadow:0 5px 0 #0a2430}
+#ms .logo{margin-left:auto}
+.mitad:has(.logo.si) .gr{font-size:clamp(28px,4vw,46px)}
 .real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mitad:has(.real)::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a2430cc,#0000 45%)}
-#ms:has(.real)::after{background:linear-gradient(#0000 50%,#0a2430dd)}
+.mitad:has(.real.si)::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a2430cc,#0000 45%)}
+#ms:has(.real.si)::after{background:linear-gradient(#0000 50%,#0a2430dd)}
 .mitad span{z-index:1}
 #ma{left:0;top:0;width:100%;height:55%;clip-path:polygon(0 0,100% 0,100% 85.5%,0 100%)}
 #ms{left:0;top:47%;width:100%;height:53%;clip-path:polygon(0 15%,100% 0,100% 100%,0 100%)}
@@ -89,12 +93,13 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #platos{flex:1;min-height:0;width:100%;max-width:980px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px;margin:10px 0}
 #platos button{display:flex;flex-direction:column;align-items:center;min-height:0;font-weight:700;font-size:16px;line-height:1.15}
 #platos svg{flex:1;min-height:0;width:100%;overflow:visible;transition:transform .35s cubic-bezier(.3,1.9,.5,1)}
+svg:has(.foto.si) .dib{opacity:0}.foto{opacity:0;transition:opacity .3s}.foto.si{opacity:1}
 #platos .halo{opacity:0;transition:opacity .25s}
 #platos button[aria-pressed=true] svg{transform:rotate(-10deg) scale(1.1)}
 #platos button[aria-pressed=true] .halo{opacity:1}
 #platos button[aria-pressed=true] span{background:var(--luz);color:#2a1712}
-#platos span{padding:3px 11px;border-radius:99px}
-@media(min-aspect-ratio:1/1){#platos{grid-template-columns:repeat(3,minmax(0,1fr))}.sinners #platos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#platos span{text-align:center;padding:3px 9px;border-radius:99px}
+@media(min-aspect-ratio:1/1){#platos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #mesa header{text-align:center}
 .mapa{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:inherit;font-weight:700;font-size:16px;text-underline-offset:4px}
 .atras{position:absolute!important;left:12px;top:12px;width:46px;height:46px;border-radius:50%;background:#0a2430cc;z-index:2}
@@ -129,6 +134,8 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 </style>
 <section class="paso" id="final"><div id="postal"><div id="foto"></div><p id="txt"></p><a class="mapa" id="mapa2" target="_blank" rel="noopener">Cómo llegar</a></div><div class="fila"><button class="btn" id="copy" type="button">Copiar para Teo</button><button id="otra" type="button">Cambiar algo</button></div></section>
 <script>
+// Si una foto no carga, prueba la siguiente de la lista; si ninguna carga, queda el dibujo.
+function otraFoto(e){const l=e.dataset.s.split('|');l.shift();if(!l.length)return(e.closest('.foto')||e).remove();e.dataset.s=l.join('|');e.setAttribute(e.tagName==='IMG'?'src':'href',l[0])}
 {
 const $=i=>document.getElementById(i);
 let semilla=7;const az=(a,b)=>{semilla=(semilla*16807)%2147483647;return a+(b-a)*semilla/2147483647};
@@ -155,7 +162,13 @@ sinners:`<path fill="#97301f" d="M-600-300h1800v1200H-600z"/>`+Array.from({lengt
 +`<path fill="#ffd057" opacity=".2" d="M250 150h100l190 420H60z"/><path stroke="#1d0f0d" stroke-width="6" d="M300-300v420"/><path fill="#1d0f0d" d="M236 156q8-50 64-50t64 50z"/><ellipse cx="300" cy="157" rx="34" ry="10" fill="#fff0b8"/><path fill="#4c241b" d="M-600 236h820v16H-600zM400 236h800v16H400z"/>`
 +[[24,'#5f8a4a'],[62,'#c97a2c'],[100,'#7a2f3b'],[138,'#5f8a4a'],[430,'#c97a2c'],[468,'#3f7480'],[506,'#5f8a4a'],[544,'#c97a2c'],[-60,'#3f7480'],[-22,'#c97a2c'],[590,'#7a2f3b'],[640,'#3f7480']].map(([x,c])=>`<path fill="${c}" d="M${x} 236v-58q0-10 7-15v-25h12v25q7 5 7 15v58z"/><path fill="#fff" opacity=".28" d="M${x+4} 182h4v46h-4z"/><path fill="#fff1d8" d="M${x} 194h26v22h-26z"/>`).join('')
 +`<path fill="#2a1310" d="M-600 510h1800v400H-600z"/><path fill="#7a3b25" d="M-600 496h1800v20H-600z"/><g transform="translate(10 -2) scale(1.45)"><path fill="none" stroke="#fff0d0" stroke-width="12" d="M142 236h18q18 0 18 18v36q0 20-18 20h-18"/><path fill="#f5a623" d="M64 210h82l-6 136H70z"/><path fill="#d9820f" d="M126 210h20l-6 136h-18z"/><path fill="#ffd36b" d="M77 228h9l4 104h-9z"/><path fill="#fff8e8" d="M58 218q-8-22 14-26 6-20 28-12 18-14 32 6 24 0 22 24 0 15-14 13-6 9-17 2-8 15-19 2-11 7-20-2-17 9-26-7z"/><g transform="translate(4 124)"><path fill="#d98a3d" d="M206 200h148v10q0 14-14 14H220q-14 0-14-14z"/><path fill="#5a2a1c" d="M200 180h160v21H200z"/><path fill="#ffc94d" d="M198 173h164l-24 10-18 16-20-16h-34l-16 12-16-12z"/><path fill="#5fa043" d="M194 166q12-11 22 0t22 0 22 0 22 0 22 0 22 0 22 0 18 0v10H194z"/><path fill="#e59a48" d="M204 165q0-60 76-60t76 60z"/><path fill="#c97a2c" d="M320 115q36 14 36 50h-24q2-32-12-50z"/><g fill="#fff0d0"><ellipse cx="248" cy="130" rx="5" ry="3"/><ellipse cx="276" cy="118" rx="5" ry="3"/><ellipse cx="302" cy="132" rx="5" ry="3"/><ellipse cx="272" cy="142" rx="5" ry="3"/></g></g></g>`};
-const esc=k=>`<svg viewBox="0 ${k==='sinners'?75:0} 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${E[k]}</svg><img class="real" src="fotos/${k}.jpg" alt="" onerror="this.remove()">`;
+const U='https://tb-static.uber.com/prod/image-proc/processed_images/',V='https://visitquito.ec/wp-content/uploads/2025/',R='https://images.rappi.com.ec/products/';
+const LOCAL={ananke:['fotos/ananke.jpg',U+'fa4e2fd5ca56d35741f97c3061c75f8b/fb86662148be855d931b37d6c1e5fcbe.jpeg'],
+sinners:['fotos/sinners.jpg',U+'98c9e4f8db83e848ace5bfb67105bfd1/5283d81c664b43c5f57a3a186d273063.jpeg',V+'09/CERVEZA-CERVECERIA-SINNERS-MICRO-CERVECERIA.webp']};
+const LOGO={ananke:['fotos/logo-ananke.png',V+'12/LOGO.webp'],sinners:['fotos/logo-sinners.png',V+'09/LOGO-CERVECERIA-SINNERS-MICRO-CERVECERIA.webp']};
+const foto=(c,l)=>`<img class="${c}" src="${l[0]}" data-s="${l.join('|')}" alt="" referrerpolicy="no-referrer" onload="this.classList.add('si')" onerror="otraFoto(this)">`;
+const rp=(id)=>[R+id+'.png?d=600x600&e=webp&q=80',R+id+'.png?d=300x300&e=webp&q=10'];
+const esc=k=>`<svg viewBox="0 ${k==='sinners'?75:0} 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${E[k]}</svg>${foto('real',LOCAL[k])}`;
 // platos vistos desde arriba, 200x200
 const plato=(c='#fff4df')=>`<circle cx="100" cy="100" r="84" fill="${c}"/><circle cx="100" cy="100" r="64" fill="#0001"/>`;
 const pz=(q,t)=>`<circle cx="100" cy="100" r="86" fill="#b86f3a"/><circle cx="100" cy="100" r="80" fill="#dd9c52"/><circle cx="100" cy="100" r="68" fill="${q}"/>${t}<path stroke="#0003" stroke-width="2.5" d="M100 20v160M20 100h160M43 43l114 114M157 43L43 157"/>`;
@@ -165,42 +178,50 @@ const pts=(a,f)=>a.map(f).join('');
 const hoja=(x,y,r)=>`<path fill="#4f8a3c" transform="translate(${x} ${y}) rotate(${r})" d="M-13 0q13-13 26 0-13 13-26 0z"/>`;
 const alita=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path fill="#a83a17" d="M-30 0q0-22 26-20 16 0 22 12l20 2q8 6 0 12l-20 2q-8 14-26 12-22-2-22-20z"/><path fill="#e06a2c" d="M-22-6q6-12 22-9 8 2 12 8-18-4-34 1z"/></g>`;
 const naranja=(x,y)=>`<circle cx="${x}" cy="${y}" r="24" fill="#f59a2c"/><circle cx="${x}" cy="${y}" r="19" fill="#ffd08a"/><path stroke="#f59a2c" stroke-width="3" d="M${x-18} ${y}h36M${x} ${y-18}v36M${x-13} ${y-13}l26 26M${x+13} ${y-13}l-26 26"/>`;
+const DB={b:`<rect x="16" y="26" width="168" height="148" rx="20" fill="#b5301f"/><path fill="#fff4df" d="M26 36h148v128H26z"/><path fill="#d94a36" d="M26 36h37v32H26zM100 36h37v32h-37zM63 68h37v32H63zM137 68h37v32h-37zM26 100h37v32H26zM100 100h37v32h-37zM63 132h37v32H63zM137 132h37v32h-37z"/>`+papas(140,120,13)+`<path fill="#5fa043" d="M30 98q-8-14 6-22 0-16 16-18 8-14 24-8 16-8 26 6 16 4 16 20 12 10 4 24 2 16-14 20-8 14-24 8-16 8-26-6-18 0-18-16-12 0-10-8z"/><circle cx="78" cy="94" r="42" fill="#c97a2c"/><circle cx="75" cy="90" r="38" fill="#e59a48"/>`+pts([[62,74],[84,70],[98,88],[74,92],[56,96],[88,108],[68,112]],([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4.5" ry="2.8" fill="#fff0d0" transform="rotate(${x*7} ${x} ${y})"/>`),
+p:pz('#ffcf5a',pts([[72,70],[126,66],[64,122],[136,126],[100,104]],([x,y])=>`<path fill="#f3e3c8" stroke="#a88a66" stroke-width="3" d="M${x-14} ${y}q0-14 14-14t14 14l-8 2v11h-12v-11z"/>`)+hoja(100,70,10)+hoja(84,100,-50)+hoja(118,138,40)),
+a:plato('#33434a')+alita(76,72,-20)+alita(130,86,50)+alita(74,122,200)+alita(122,136,140)+`<circle cx="102" cy="102" r="21" fill="#fff4df"/><circle cx="102" cy="102" r="15" fill="#f7e9b8"/>`,
+c:vaso('#f5a623','#ffd36b',`<path fill="#fff8e8" d="M50 96q-4-22 18-26 10-18 30-8 22-6 28 14 18 8 10 26 6 20-14 26-10 16-28 8-20 8-28-10-20-8-16-30z"/><g fill="#eadfc4"><circle cx="78" cy="92" r="6"/><circle cx="106" cy="84" r="8"/><circle cx="94" cy="116" r="7"/><circle cx="118" cy="110" r="5"/></g>`,'#cfe3e4')};
 const L={
 ananke:{n:'Ananké',h:'De 6 de la tarde a 11 de la noche',m:'Anank%C3%A9%20Gu%C3%A1pulo%20Quito&query_place_id=ChIJW4ODKgua1ZER8CJVpzI_OK8',p:[
 ['Pizza a la leña',pz('#ffd465',pts([[70,66],[128,70],[62,118],[104,140],[142,120],[102,98]],([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="#cf3f2b"/><circle cx="${x-3}" cy="${y-3}" r="5" fill="#e8694f"/>`)+hoja(98,58,20)+hoja(82,96,-40)+hoja(128,98,60))],
 ['Papas guapuleñas',plato('#c4633f')+papas(100,100,26)+`<path fill="#ffe28a" opacity=".9" d="M62 82q20-24 44-8 26-10 36 14 12 26-14 34-10 20-34 8-30 6-32-20-8-16 0-28z"/>`+pts([[80,90],[112,84],[126,108],[92,118]],([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#5fa043"/><circle cx="${x+12}" cy="${y+6}" r="5" fill="#cf3f2b"/>`)],
-['Lasaña',plato()+`<path fill="#8f2a18" d="M56 60h92v84H56z"/><path fill="#cf4a2b" d="M52 56h92v82H52z"/><path fill="#ffd98a" d="M58 60h80l2 60q-10 12-20 2-10 16-24 0-14 12-22-2-10 6-16-4z"/><path fill="#d98a3d" opacity=".6" d="M72 74q14-8 24 2-10 12-24-2zM106 92q12-10 24 2-12 10-24-2z"/>`+hoja(96,84,30)+hoja(110,78,-30)],
-['Canelazo',vaso('#e8902e','#ffbe66',`<path stroke="#7a3f1d" stroke-width="13" stroke-linecap="round" d="M66 128l72-56"/><path stroke="#a5602f" stroke-width="4" stroke-linecap="round" d="M66 125l70-55"/>`)],
+['Lasaña de carne',plato()+`<path fill="#8f2a18" d="M56 60h92v84H56z"/><path fill="#cf4a2b" d="M52 56h92v82H52z"/><path fill="#ffd98a" d="M58 60h80l2 60q-10 12-20 2-10 16-24 0-14 12-22-2-10 6-16-4z"/><path fill="#d98a3d" opacity=".6" d="M72 74q14-8 24 2-10 12-24-2zM106 92q12-10 24 2-12 10-24-2z"/>`+hoja(96,84,30)+hoja(110,78,-30)],
+['Canelazo guapuleño',vaso('#e8902e','#ffbe66',`<path stroke="#7a3f1d" stroke-width="13" stroke-linecap="round" d="M66 128l72-56"/><path stroke="#a5602f" stroke-width="4" stroke-linecap="round" d="M66 125l70-55"/>`)],
 ['Vino hervido',vaso('#7a1526','#a83248',naranja(108,112)+`<path fill="#3a1a10" d="M66 92l8-10 4 10 10-2-6 9 6 9-10-2-4 10-8-10-10 1 6-8-6-8z"/>`,'#d6dfe0')],
 ['Pizza de chocolate',pz('#5a2c1a',`<path fill="none" stroke="#8a4a2c" stroke-width="7" stroke-linecap="round" d="M48 84q20-24 40 0t40 0 24 0M46 118q20-24 40 0t40 0 26 0"/>`+pts([[74,64],[122,60],[100,102],[68,140],[132,136]],([x,y])=>`<path fill="#e63b4a" d="M${x} ${y+13}q-17-12-11-22 5-4 11 0 6-4 11 0 6 10-11 22z"/><path fill="#5fa043" d="M${x-7} ${y-10}h14l-7 6z"/>`))]]},
 sinners:{n:'Sinners',h:'De 3 de la tarde a 11:30 de la noche',m:'Sinners%20Microcervecer%C3%ADa%20Pradera%20Quito&query_place_id=ChIJJcxjLnCa1ZER_Mir6EL371E',p:[
-['Hamburguesa',`<rect x="16" y="26" width="168" height="148" rx="20" fill="#b5301f"/><path fill="#fff4df" d="M26 36h148v128H26z"/><path fill="#d94a36" d="M26 36h37v32H26zM100 36h37v32h-37zM63 68h37v32H63zM137 68h37v32h-37zM26 100h37v32H26zM100 100h37v32h-37zM63 132h37v32H63zM137 132h37v32h-37z"/>`+papas(140,120,13)+`<path fill="#5fa043" d="M30 98q-8-14 6-22 0-16 16-18 8-14 24-8 16-8 26 6 16 4 16 20 12 10 4 24 2 16-14 20-8 14-24 8-16 8-26-6-18 0-18-16-12 0-10-8z"/><circle cx="78" cy="94" r="42" fill="#c97a2c"/><circle cx="75" cy="90" r="38" fill="#e59a48"/>`+pts([[62,74],[84,70],[98,88],[74,92],[56,96],[88,108],[68,112]],([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4.5" ry="2.8" fill="#fff0d0" transform="rotate(${x*7} ${x} ${y})"/>`)],
-['Pizza',pz('#ffcf5a',pts([[72,70],[126,66],[64,122],[136,126],[100,104]],([x,y])=>`<path fill="#f3e3c8" stroke="#a88a66" stroke-width="3" d="M${x-14} ${y}q0-14 14-14t14 14l-8 2v11h-12v-11z"/>`)+hoja(100,70,10)+hoja(84,100,-50)+hoja(118,138,40))],
-['Alitas',plato('#33434a')+alita(76,72,-20)+alita(130,86,50)+alita(74,122,200)+alita(122,136,140)+`<circle cx="102" cy="102" r="21" fill="#fff4df"/><circle cx="102" cy="102" r="15" fill="#f7e9b8"/>`],
-['Cerveza artesanal',vaso('#f5a623','#ffd36b',`<path fill="#fff8e8" d="M50 96q-4-22 18-26 10-18 30-8 22-6 28 14 18 8 10 26 6 20-14 26-10 16-28 8-20 8-28-10-20-8-16-30z"/><g fill="#eadfc4"><circle cx="78" cy="92" r="6"/><circle cx="106" cy="84" r="8"/><circle cx="94" cy="116" r="7"/><circle cx="118" cy="110" r="5"/></g>`,'#cfe3e4')]]}};
+['Dark Soul Burger',DB.b,rp('e3882b0b-736a-4c2d-8c20-633fee83927d-1676667599491')],
+['Bacon Cheese Burger',DB.b,rp('e359e9ef-d76b-45fe-ae59-a94cf4043cba-1676667656450')],
+['Alitas',DB.a,rp('e48ba281-5f21-438d-87a2-1c9ecae8437d-1676668708759')],
+['Pizza Carnívora',DB.p,rp('496f676c-7ee5-44a4-b7ea-6af6759a6ff0-1676667377203')],
+['Pizza Margarita',DB.p,rp('dfee5553-cdbc-4a89-a6da-59f5bab00b20-1676667449601')],
+['Capuccino Sweet Stout',DB.c,rp('3b218593-583e-41d4-be6c-a38356dd3c42-1676669293345')]]}};
 let st={paso:'inicio',lugar:'ananke',mesa:[],h:2},msg='';
 const hora=()=>{const m=st.h*30;return 6+Math.floor(m/60)+':'+(m%60?'30':'00')};
 const parte=()=>st.h<2?'de la tarde':'de la noche';
 const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
 const orden=['inicio','cruce','mesa','cuando','final'];
+const an=['pizza','papas','lasana','canelazo','vino','chocolate'];L.ananke.p.forEach((x,i)=>x[2]=['fotos/ananke-'+an[i]+'.jpg']);
 let dib='',movio=false;
 $('arco').innerHTML=Array.from({length:7},(_,i)=>{const f=i/6,p=`left:${14+f*72}%;top:${31-Math.sin(f*Math.PI)*17}%`;return `<i style="${p}"></i>`+(i%2?'':`<b style="${p}">${6+i/2}:00</b>`)}).join('');
 function luna(){document.body.classList.toggle('guia',st.paso==='cuando'&&!movio);const f=st.h/6,c=st.paso==='cuando'||st.paso==='final';$('luna').style.left=c?14+f*72+'%':'';$('luna').style.top=c?31-Math.sin(f*Math.PI)*17+'%':'';$('nocheC').style.opacity=c?.1+f*.9:'';$('hora').value=st.h;$('hora').setAttribute('aria-valuetext',hora()+' '+parte());$('hl').textContent=hora()+' '+parte()}
 function pinta(){const l=L[st.lugar];
 for(const p of orden){const y=p===st.paso;$(p).classList.toggle('ya',y);$(p).inert=!y}
 if(dib!==st.lugar){dib=st.lugar;$('mesa').className='paso '+st.lugar+(st.paso==='mesa'?' ya':'');$('mt').textContent='¿Qué se te antoja?';$('mh').textContent=l.h;$('mapa1').href=$('mapa2').href='https://www.google.com/maps/search/?api=1&query='+l.m;
-$('platos').innerHTML=l.p.map(([n,d],i)=>`<button type="button" id="p${i}"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="halo" cx="100" cy="100" r="98" fill="#ffd057"/><ellipse cx="104" cy="112" rx="86" ry="82" fill="#0005"/>${d}</svg><span>${n}</span></button>`).join('');
+$('platos').innerHTML=l.p.map(([n,d,q],i)=>`<button type="button" id="p${i}"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="halo" cx="100" cy="100" r="98" fill="#ffd057"/><ellipse cx="104" cy="112" rx="86" ry="82" fill="#0005"/><g class="dib">${d}</g>${q?`<g class="foto"><clipPath id="rd"><circle cx="100" cy="100" r="82"/></clipPath><circle cx="100" cy="100" r="88" fill="#fff4df"/><image href="${q[0]}" data-s="${q.join('|')}" x="17" y="17" width="166" height="166" preserveAspectRatio="xMidYMid slice" clip-path="url(#rd)" onload="this.parentNode.classList.add('si')" onerror="otraFoto(this)"/></g>`:''}</svg><span>${n}</span></button>`).join('');
 [...$('platos').children].forEach((b,i)=>b.onclick=()=>{st.mesa=st.mesa.includes(i)?st.mesa.filter(x=>x!==i):[...st.mesa,i];pinta()});
 $('foto').innerHTML=esc(st.lugar)+`<b class="gr">${l.n}</b>`}
 [...$('platos').children].forEach((b,i)=>b.setAttribute('aria-pressed',st.mesa.includes(i)));
 $('aluna').disabled=!st.mesa.length;$('aluna').textContent=st.mesa.length?'Falta la hora':'Toca algo rico';
 luna();
-const c=lista(st.mesa.map(i=>l.p[i][0].toLowerCase()));
+const c=lista(st.mesa.map(i=>st.lugar==='sinners'?l.p[i][0]:l.p[i][0].toLowerCase()));
 msg=`Teo, miércoles 30, ${hora()} ${parte()}, en ${l.n}. Se me antoja: ${c}.`;
 $('txt').innerHTML=`<b class="gr">Miércoles 30, ${hora()}</b>Con ${c}. Yo pongo el carro. Teo`;
 $('copy').textContent='Copiar para Teo'}
 const ir=p=>{st.paso=p;pinta()};
 $('ma').insertAdjacentHTML('afterbegin',esc('ananke'));$('ms').insertAdjacentHTML('afterbegin',esc('sinners'));
+for(const [i,k] of [['ma','ananke'],['ms','sinners']])$(i).querySelector('span').insertAdjacentHTML('afterbegin',foto('logo',LOGO[k]));
 $('carro').onclick=()=>{$('carro').classList.add('va');setTimeout(()=>{ir('cruce');setTimeout(()=>$('carro').classList.remove('va'),700)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:800)};
 const elige=k=>()=>{if(st.lugar!==k){st.lugar=k;st.mesa=[]}ir('mesa')};
 $('ma').onclick=elige('ananke');$('ms').onclick=elige('sinners');
