@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hola Mel</title>
+<meta name="claude:search" content="Invitación interactiva para salir a comer el miércoles 30 en Quito, contada como un paseo nocturno en escenas a pantalla completa. Se sube a un carro, se elige entre Ananké y Sinners, se tocan platos dibujados sobre la mesa, se arrastra la luna para poner la hora y sale una postal con un mensaje para copiar. Como un minijuego ilustrado.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff4df;--luz:#ffd057;--osc:#0a2430;--coral:#f4694a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--osc);color:var(--ink);font:500 18px/1.4 Figtree,system-ui,sans-serif;overflow:hidden}
+h1,h2,.gr{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn{min-height:54px;padding:0 30px;border-radius:99px;background:var(--luz);color:#2a1712;font-weight:700;font-size:19px;box-shadow:0 5px 0 #b8781c;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(5px);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.paso{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .55s,visibility .55s}
+.paso.ya{opacity:1;visibility:visible}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#mundo,#mundo>*{position:absolute;inset:0}
+#mundo{overflow:hidden;background:linear-gradient(#17556a,#e9785a 68%)}
+#nocheC{background:linear-gradient(#04141d,#17475a 75%);opacity:.45;transition:opacity .4s}
+#mundo svg{width:100%;height:100%;display:block}
+#est circle{animation:t 3s infinite alternate}
+@keyframes t{to{opacity:.25}}
+#mundo #luna{inset:auto;width:86px;height:86px;margin:-43px;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fffbe8 40%,#f3dba3);box-shadow:0 0 60px 14px #ffe9b066;left:84%;top:8%;transition:left .5s,top .5s}
+#luna::after{content:"";position:absolute;left:46px;top:42px;width:18px;height:15px;border-radius:50%;background:#e8cb8c;box-shadow:-24px 12px 0 -3px #e8cb8c,-10px -20px 0 -4px #e8cb8c}
+.arr #luna{transition:none}
+#inicio{text-align:center;padding:max(9vh,58px) 20px 0}
+@media(max-aspect-ratio:1/1){#inicio{padding-top:max(15vh,112px)}}
+#inicio h2{font-size:clamp(25px,4.2vw,42px);color:var(--luz);margin:14px auto 0;max-width:15em;transform:rotate(-2deg);text-shadow:0 3px 0 #0a2430}
+#inicio h1{font-size:clamp(56px,12vw,108px);text-shadow:0 5px 0 #0a243099}
+#inicio p{font-size:19px;margin:16px auto 0;max-width:24em;text-shadow:0 1px 8px #0a2430}
+#carro{position:absolute;left:50%;bottom:3.5%;width:min(270px,62vw);transform:translateX(-50%);transition:transform 1s cubic-bezier(.6,0,.9,.5)}
+#carro svg{display:block;width:100%;overflow:visible}
+#carro .c{animation:v .5s infinite alternate}
+@keyframes v{to{transform:translateY(-2px)}}
+#carro b{position:absolute;left:50%;top:-58px;transform:translateX(-50%);white-space:nowrap;background:var(--luz);color:#2a1712;padding:9px 20px;border-radius:99px;font-size:19px}
+#carro b::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:solid transparent;border-width:10px 9px 0;border-top-color:var(--luz)}
+#carro.va{transform:translateX(130vw)}#carro.va b{opacity:0}
+</style>
+<div id="mundo" aria-hidden="true"><div id="nocheC"></div><svg id="est" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMin slice"></svg><div id="luna"></div><svg id="quito" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice"></svg></div>
+<section class="paso ya" id="inicio">
+<h1>Hola, Mel</h1><h2>Tengo una mega súper idea para el miércoles</h2><p>Mira, te tengo esto.</p>
+<button id="carro" type="button" aria-label="Súbete"><b>¿Te subes?</b><svg viewBox="0 0 270 120" aria-hidden="true"><path fill="#ffe9a0" opacity=".35" d="M250 66l120-22v66l-120-26z"/><ellipse cx="135" cy="112" rx="122" ry="7" fill="#04141d" opacity=".6"/><g class="c"><path fill="#f4694a" d="M14 92V72q0-14 18-17l28-5 24-29q7-8 18-8h64q12 0 20 8l25 28 32 7q17 4 17 19v17z"/><path fill="#c9432b" d="M14 80h246v12H14z"/><path fill="#fff4df" d="M14 76h246v5H14z"/><path fill="#bfe6ea" d="M76 50l19-24q4-4 9-4h28v28zM141 22h27q7 0 11 5l20 23h-58z"/><path fill="#e8f8f8" d="M96 28l10-6h10L92 50H78zM152 22h10l-14 28h-7z"/><circle cx="111" cy="38" r="9" fill="#3a221c"/><path fill="#3a221c" d="M99 50q2-9 12-9t12 9z"/><path fill="#ffe9a0" d="M246 60q14 3 14 13h-12z"/><path fill="#8c2616" d="M14 64h10v10H14z"/><path stroke="#c9432b" stroke-width="2" d="M137 52v24"/><path stroke="#fff4df" stroke-width="4" stroke-linecap="round" d="M146 60h10"/></g><g fill="#14100f"><circle cx="66" cy="92" r="20"/><circle cx="210" cy="92" r="20"/></g><g fill="#d9d2c4"><circle cx="66" cy="92" r="9"/><circle cx="210" cy="92" r="9"/></g></svg></button>
+</section>
+<style>
+#cruce{background:var(--osc)}
+.mitad{position:absolute;overflow:hidden;transition:transform .5s}
+.mitad svg{position:absolute;inset:0;width:100%;height:100%}
+.mitad span{position:absolute;text-align:left;text-shadow:0 2px 10px #000b}
+.mitad .gr{display:block;font-size:clamp(42px,8vw,84px);text-shadow:0 4px 0 #0a2430}
+.real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mitad:has(.real)::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a2430cc,#0000 45%)}
+#ms:has(.real)::after{background:linear-gradient(#0000 50%,#0a2430dd)}
+.mitad span{z-index:1}
+#ma{left:0;top:0;width:100%;height:55%;clip-path:polygon(0 0,100% 0,100% 85.5%,0 100%)}
+#ms{left:0;top:47%;width:100%;height:53%;clip-path:polygon(0 15%,100% 0,100% 100%,0 100%)}
+#ma span{left:22px;top:22px}#ms span{right:22px;bottom:24px;text-align:right}
+#cruce h2{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%) rotate(-7deg);background:var(--luz);color:#2a1712;padding:10px 24px 8px;font-size:23px;white-space:nowrap;border-radius:8px;box-shadow:0 5px 0 #b8781c;pointer-events:none}
+.mitad:focus-visible{outline:0}.mitad:focus-visible .gr{text-decoration:underline}
+@media(min-aspect-ratio:1/1){
+#ma{width:54%;height:100%;clip-path:polygon(0 0,100% 0,85.2% 100%,0 100%)}
+#ms{left:46%;top:0;width:54%;height:100%;clip-path:polygon(14.8% 0,100% 0,100% 100%,0 100%)}
+#ma span{left:4vw;top:5vh}#ms span{right:4vw;bottom:5vh}
+#cruce h2{top:50%}}
+@media(hover:hover){.mitad:hover svg{transform:scale(1.04)}.mitad svg{transition:transform .5s}}
+</style>
+<section class="paso" id="cruce">
+<button class="mitad" id="ma" type="button"><span><b class="gr">Ananké</b>Pizza, vista y canelazo<br>en Guápulo</span></button>
+<button class="mitad" id="ms" type="button"><span><b class="gr">Sinners</b>Burgers y cerveza artesanal<br>en el norte</span></button>
+<h2>¿Qué te apetece más?</h2>
+</section>
+<style>
+#mesa{display:flex;flex-direction:column;align-items:center;padding:16px 16px 22px;background:#8a4a2c}
+#mesa.sinners{background:#3b1c18}
+#mesa::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 118px,#0003 118px 122px),radial-gradient(circle at 50% 45%,#ffd05759,#0000 65%)}
+#mesa>*{position:relative}
+#mesa h2{font-size:clamp(26px,6vw,54px);text-align:center;padding:0 46px}
+#mesa header p{text-align:center;padding:0 50px;font-weight:700;margin-top:4px;color:#ffe3a1}
+#platos{flex:1;min-height:0;width:100%;max-width:980px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px;margin:10px 0}
+#platos button{display:flex;flex-direction:column;align-items:center;min-height:0;font-weight:700;font-size:16px;line-height:1.15}
+#platos svg{flex:1;min-height:0;width:100%;overflow:visible;transition:transform .35s cubic-bezier(.3,1.9,.5,1)}
+#platos .halo{opacity:0;transition:opacity .25s}
+#platos button[aria-pressed=true] svg{transform:rotate(-10deg) scale(1.1)}
+#platos button[aria-pressed=true] .halo{opacity:1}
+#platos button[aria-pressed=true] span{background:var(--luz);color:#2a1712}
+#platos span{padding:3px 11px;border-radius:99px}
+@media(min-aspect-ratio:1/1){#platos{grid-template-columns:repeat(3,minmax(0,1fr))}.sinners #platos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#mesa header{text-align:center}
+.mapa{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:inherit;font-weight:700;font-size:16px;text-underline-offset:4px}
+.atras{position:absolute!important;left:12px;top:12px;width:46px;height:46px;border-radius:50%;background:#0a2430cc;z-index:2}
+.atras svg{display:block;margin:auto;width:22px}
+</style>
+<section class="paso" id="mesa"><header><h2 id="mt"></h2><p id="mh"></p><a class="mapa" id="mapa1" target="_blank" rel="noopener">Ver el lugar en el mapa</a></header><div id="platos"></div><button class="btn" id="aluna" type="button">Falta la hora</button></section>
+<style>
+#cuando{touch-action:none;cursor:grab;text-align:center;user-select:none;-webkit-user-select:none}
+#cuando h2{position:absolute;left:0;right:0;top:46%;font-size:clamp(34px,9.6vw,92px);text-shadow:0 4px 0 #0a2430,0 0 30px #0a2430;pointer-events:none}
+#cuando p{position:absolute;left:0;right:0;top:41%;font-size:20px;text-shadow:0 1px 8px #0a2430;pointer-events:none}
+#cuando h3{position:absolute;left:0;right:0;top:18px;font-size:clamp(25px,5vw,42px);padding:0 50px;pointer-events:none}
+#arco{position:absolute;inset:0;pointer-events:none}
+#arco i{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--luz)}
+#arco b{position:absolute;width:80px;margin:50px 0 0 -40px;font-size:18px;color:var(--luz);text-shadow:0 1px 6px #0a2430}
+.guia #luna{animation:g 1.6s ease-in-out infinite}
+@keyframes g{0%,100%{transform:translateX(-14px)}50%{transform:translateX(14px)}}
+#hora{position:absolute;opacity:0;width:1px;height:1px;left:50%;top:20%;pointer-events:none}
+#cuando .btn{position:absolute;left:50%;bottom:7%;translate:-50%;white-space:nowrap}
+</style>
+<section class="paso" id="cuando"><h3 class="gr">Selecciona la hora</h3><div id="arco" aria-hidden="true"></div><p>Desliza la luna hacia los lados</p><h2 id="hl"></h2><input id="hora" type="range" min="0" max="6" step="1" aria-label="Hora"><button class="btn" id="apostal" type="button">Listo, a esta hora</button></section>
+<style>
+#final{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:20px}
+#postal{width:min(400px,84vw);background:#fff4df;color:#2a1712;padding:12px 12px 20px;transform:rotate(-3deg);box-shadow:0 18px 50px #0009;border-radius:4px}
+.ya #postal{animation:cae .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes cae{from{transform:translateY(-70vh) rotate(14deg)}}
+#foto{position:relative;height:min(40vh,320px);overflow:hidden}
+#foto svg{width:100%;height:100%;display:block}
+#foto b{position:absolute;left:14px;top:10px;font-size:40px;color:#fff4df;text-shadow:0 3px 0 #0a2430}
+#txt{padding:14px 8px 0;font-size:19px}#txt b{display:block;font-size:26px;margin-bottom:4px}
+.fila{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+#otra{min-height:48px;padding:0 14px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 6px #0a2430}
+</style>
+<section class="paso" id="final"><div id="postal"><div id="foto"></div><p id="txt"></p><a class="mapa" id="mapa2" target="_blank" rel="noopener">Cómo llegar</a></div><div class="fila"><button class="btn" id="copy" type="button">Copiar para Teo</button><button id="otra" type="button">Cambiar algo</button></div></section>
+<script>
+{
+const $=i=>document.getElementById(i);
+let semilla=7;const az=(a,b)=>{semilla=(semilla*16807)%2147483647;return a+(b-a)*semilla/2147483647};
+const de=a=>a[Math.floor(az(0,a.length))];
+// casitas con ventanas encendidas, de atrás hacia adelante
+function casas(x0,x1,filas,y,col){let s='';for(let f=0;f<filas;f++){for(let x=x0+az(-30,0);x<x1;){const e=.75+f*.22,w=az(34,58)*e,h=az(30,60)*e,by=y(x+w/2)+f*30*e+20,c=de(col[f%col.length]);
+s+=`<path fill="${c}" d="M${x} ${by-h}h${w}v${h+70}h${-w}z"/>`+(az(0,1)>.5?`<path fill="#a8452f" d="M${x-3} ${by-h}l${w/2+3} ${-13*e} ${w/2+3} ${13*e}z"/>`:`<path fill="#0004" d="M${x} ${by-h}h${w}v${4*e}h${-w}z"/>`)+`<path fill="#0002" d="M${x+w*.72} ${by-h}h${w*.28}v${h+70}h${-w*.28}z"/>`;
+for(let r=0;r<Math.floor(h/(21*e));r++)for(let k=0;k<2;k++)s+=`<rect x="${x+w*(.14+k*.32)}" y="${by-h+9*e+r*19*e}" width="${7*e}" height="${9*e}" fill="${az(0,1)>.35?de(['#ffd057','#ffe39a','#ffb347']):'#0003'}"/>`;
+x+=w+az(-2,5)}}return s}
+$('est').innerHTML=Array.from({length:90},()=>`<circle cx="${az(0,1200)}" cy="${az(0,430)}" r="${az(.8,2.3)}" fill="#fff" style="animation-delay:-${az(0,6)}s"/>`).join('');
+const torre=x=>`<path fill="#d9cdb8" d="M${x} 440h40v170h-40z"/><path fill="#a89a88" d="M${x+27} 440h13v170h-13z"/><path fill="#8fa3a0" d="M${x-3} 442l23-76 23 76z"/><path fill="#5f7775" d="M${x+20} 366l23 76h-16z"/><circle cx="${x+18}" cy="466" r="9" fill="#ffe39a"/><path fill="#ffb347" d="M${x+10} 520v-14a8 8 0 0 1 16 0v14zM${x+10} 560v-14a8 8 0 0 1 16 0v14z"/>`;
+$('quito').innerHTML=`<path fill="#386a78" d="M0 470L130 390 230 430 380 320 470 370 560 300 690 390 800 350 930 420 1060 360 1200 440V800H0z"/><path fill="#fff" opacity=".55" d="M560 300l-34 27 20 4 12-8 14 14 24-4z"/><path fill="#1f4c5b" d="M0 540Q200 440 420 490T820 480 1200 510V800H0z"/>`
++casas(0,1200,1,()=>520,[['#416a72','#5b7274','#35586a']])
++torre(520)+torre(612)+`<path fill="#c7b9a3" d="M558 500h56v110h-56z"/><path fill="#8fa3a0" d="M554 502l32-34 32 34z"/><circle cx="586" cy="530" r="15" fill="#ffd057"/><path stroke="#a06a2c" stroke-width="2" d="M586 515v30M571 530h30M575 519l22 22M597 519l-22 22"/>`
++casas(0,1200,3,x=>575+18*Math.sin(x/110),[['#8a5a55','#4f6f76','#a3705c'],['#c98263','#6d5160','#d7a27a','#3f6470'],['#e0b28a','#b5604a','#76525c','#4c7580']])
++`<path fill="#0c1c24" d="M0 738h1200v62H0z"/><path fill="#26404a" d="M0 732h1200v8H0z"/><path stroke="#ffd057" stroke-width="4" stroke-dasharray="44 32" d="M0 772h1200"/>`;
+const luces=(y)=>`<path d="M0 ${y}Q150 ${y+56} 300 ${y+14}T600 ${y+6}" fill="none" stroke="#1d1512" stroke-width="3"/>`+[[40,16],[110,33],[180,35],[250,24],[330,8],[400,-2],[470,-6],[550,0]].map(([x,d])=>`<circle cx="${x}" cy="${y+d+6}" r="17" fill="#ffd057" opacity=".25"/><circle cx="${x}" cy="${y+d+6}" r="8" fill="#ffe9a0"/>`).join('');
+const E={
+ananke:`<defs><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12495c"/><stop offset="1" stop-color="#f08a62"/></linearGradient></defs><path fill="url(#gc)" d="M-600-300h1800v760H-600z"/><path fill="#a45b5b" d="M-600 330Q-200 170 60 260T400 210 800 250 1200 220V700H-600z"/><path fill="#6b4150" d="M-600 380Q-100 270 200 330T640 300 1200 330V700H-600z"/>`
++casas(-600,1200,2,x=>390+20*Math.sin(x/90),[['#8a5058','#5d4a5c','#a3685c'],['#d0936e','#76505a','#e0b28a']])
++`<path fill="#fff1d8" d="M250 330h180v200H250z"/><path fill="#dfbf9f" d="M394 330h36v200h-36z"/><path fill="#c4533a" d="M236 332l104-62 104 62z"/><path fill="#92331f" d="M340 270l104 62h-40z"/><path fill="#fff1d8" d="M190 250h66v280h-66z"/><path fill="#dfbf9f" d="M238 250h18v280h-18z"/><path fill="#c4533a" d="M184 252q4-52 39-60 35 8 39 60z"/><path fill="#92331f" d="M223 192q35 8 39 60h-20z"/><path stroke="#fff1d8" stroke-width="5" d="M223 192v-34m-11 11h22"/><path fill="#ffd057" d="M208 304v-20a15 15 0 0 1 30 0v20zM322 380a18 18 0 1 1 36 0 18 18 0 1 1-36 0z"/><path fill="#5c2f25" d="M312 530v-62a28 28 0 0 1 56 0v62z"/><path fill="#ffb347" d="M322 530v-60a18 18 0 0 1 36 0v60z"/>`
++`<path fill="#3a201b" d="M-600 510h1800v400H-600z"/><path fill="#6b3a2a" d="M-600 500h1800v16H-600z"/>`+luces(-34),
+sinners:`<path fill="#97301f" d="M-600-300h1800v1200H-600z"/>`+Array.from({length:22},(_,r)=>Array.from({length:23},(_,c)=>`<rect x="${-600+c*80+(r%2)*40}" y="${-300+r*36}" width="74" height="30" rx="3" fill="${de(['#ab3a26','#a03423','#b7452e','#8c2a1b'])}"/>`).join('')).join('')
++`<path fill="#ffd057" opacity=".2" d="M250 150h100l190 420H60z"/><path stroke="#1d0f0d" stroke-width="6" d="M300-300v420"/><path fill="#1d0f0d" d="M236 156q8-50 64-50t64 50z"/><ellipse cx="300" cy="157" rx="34" ry="10" fill="#fff0b8"/><path fill="#4c241b" d="M-600 236h820v16H-600zM400 236h800v16H400z"/>`
++[[24,'#5f8a4a'],[62,'#c97a2c'],[100,'#7a2f3b'],[138,'#5f8a4a'],[430,'#c97a2c'],[468,'#3f7480'],[506,'#5f8a4a'],[544,'#c97a2c'],[-60,'#3f7480'],[-22,'#c97a2c'],[590,'#7a2f3b'],[640,'#3f7480']].map(([x,c])=>`<path fill="${c}" d="M${x} 236v-58q0-10 7-15v-25h12v25q7 5 7 15v58z"/><path fill="#fff" opacity=".28" d="M${x+4} 182h4v46h-4z"/><path fill="#fff1d8" d="M${x} 194h26v22h-26z"/>`).join('')
++`<path fill="#2a1310" d="M-600 510h1800v400H-600z"/><path fill="#7a3b25" d="M-600 496h1800v20H-600z"/><g transform="translate(10 -2) scale(1.45)"><path fill="none" stroke="#fff0d0" stroke-width="12" d="M142 236h18q18 0 18 18v36q0 20-18 20h-18"/><path fill="#f5a623" d="M64 210h82l-6 136H70z"/><path fill="#d9820f" d="M126 210h20l-6 136h-18z"/><path fill="#ffd36b" d="M77 228h9l4 104h-9z"/><path fill="#fff8e8" d="M58 218q-8-22 14-26 6-20 28-12 18-14 32 6 24 0 22 24 0 15-14 13-6 9-17 2-8 15-19 2-11 7-20-2-17 9-26-7z"/><g transform="translate(4 124)"><path fill="#d98a3d" d="M206 200h148v10q0 14-14 14H220q-14 0-14-14z"/><path fill="#5a2a1c" d="M200 180h160v21H200z"/><path fill="#ffc94d" d="M198 173h164l-24 10-18 16-20-16h-34l-16 12-16-12z"/><path fill="#5fa043" d="M194 166q12-11 22 0t22 0 22 0 22 0 22 0 22 0 22 0 18 0v10H194z"/><path fill="#e59a48" d="M204 165q0-60 76-60t76 60z"/><path fill="#c97a2c" d="M320 115q36 14 36 50h-24q2-32-12-50z"/><g fill="#fff0d0"><ellipse cx="248" cy="130" rx="5" ry="3"/><ellipse cx="276" cy="118" rx="5" ry="3"/><ellipse cx="302" cy="132" rx="5" ry="3"/><ellipse cx="272" cy="142" rx="5" ry="3"/></g></g></g>`};
+const esc=k=>`<svg viewBox="0 ${k==='sinners'?75:0} 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${E[k]}</svg><img class="real" src="fotos/${k}.jpg" alt="" onerror="this.remove()">`;
+// platos vistos desde arriba, 200x200
+const plato=(c='#fff4df')=>`<circle cx="100" cy="100" r="84" fill="${c}"/><circle cx="100" cy="100" r="64" fill="#0001"/>`;
+const pz=(q,t)=>`<circle cx="100" cy="100" r="86" fill="#b86f3a"/><circle cx="100" cy="100" r="80" fill="#dd9c52"/><circle cx="100" cy="100" r="68" fill="${q}"/>${t}<path stroke="#0003" stroke-width="2.5" d="M100 20v160M20 100h160M43 43l114 114M157 43L43 157"/>`;
+const vaso=(a,b,t,asa='#d9b98a')=>`<path fill="none" stroke="${asa}" stroke-width="15" d="M150 76q36 0 36 24t-36 24"/><circle cx="96" cy="100" r="66" fill="${asa}"/><circle cx="96" cy="100" r="54" fill="${a}"/><path fill="${b}" d="M50 88a48 48 0 0 1 76-26q-46-4-76 26z"/>${t}`;
+const papas=(x,y,n)=>Array.from({length:n},()=>`<rect x="${x+az(-44,30)}" y="${y+az(-36,30)}" width="${az(34,52)}" height="10" rx="3" fill="${de(['#ffc94d','#f5b335','#ffdb7a'])}" transform="rotate(${az(0,180)} ${x} ${y})"/>`).join('');
+const pts=(a,f)=>a.map(f).join('');
+const hoja=(x,y,r)=>`<path fill="#4f8a3c" transform="translate(${x} ${y}) rotate(${r})" d="M-13 0q13-13 26 0-13 13-26 0z"/>`;
+const alita=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path fill="#a83a17" d="M-30 0q0-22 26-20 16 0 22 12l20 2q8 6 0 12l-20 2q-8 14-26 12-22-2-22-20z"/><path fill="#e06a2c" d="M-22-6q6-12 22-9 8 2 12 8-18-4-34 1z"/></g>`;
+const naranja=(x,y)=>`<circle cx="${x}" cy="${y}" r="24" fill="#f59a2c"/><circle cx="${x}" cy="${y}" r="19" fill="#ffd08a"/><path stroke="#f59a2c" stroke-width="3" d="M${x-18} ${y}h36M${x} ${y-18}v36M${x-13} ${y-13}l26 26M${x+13} ${y-13}l-26 26"/>`;
+const L={
+ananke:{n:'Ananké',h:'De 6 de la tarde a 11 de la noche',m:'Anank%C3%A9%20Gu%C3%A1pulo%20Quito&query_place_id=ChIJW4ODKgua1ZER8CJVpzI_OK8',p:[
+['Pizza a la leña',pz('#ffd465',pts([[70,66],[128,70],[62,118],[104,140],[142,120],[102,98]],([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="#cf3f2b"/><circle cx="${x-3}" cy="${y-3}" r="5" fill="#e8694f"/>`)+hoja(98,58,20)+hoja(82,96,-40)+hoja(128,98,60))],
+['Papas guapuleñas',plato('#c4633f')+papas(100,100,26)+`<path fill="#ffe28a" opacity=".9" d="M62 82q20-24 44-8 26-10 36 14 12 26-14 34-10 20-34 8-30 6-32-20-8-16 0-28z"/>`+pts([[80,90],[112,84],[126,108],[92,118]],([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#5fa043"/><circle cx="${x+12}" cy="${y+6}" r="5" fill="#cf3f2b"/>`)],
+['Lasaña',plato()+`<path fill="#8f2a18" d="M56 60h92v84H56z"/><path fill="#cf4a2b" d="M52 56h92v82H52z"/><path fill="#ffd98a" d="M58 60h80l2 60q-10 12-20 2-10 16-24 0-14 12-22-2-10 6-16-4z"/><path fill="#d98a3d" opacity=".6" d="M72 74q14-8 24 2-10 12-24-2zM106 92q12-10 24 2-12 10-24-2z"/>`+hoja(96,84,30)+hoja(110,78,-30)],
+['Canelazo',vaso('#e8902e','#ffbe66',`<path stroke="#7a3f1d" stroke-width="13" stroke-linecap="round" d="M66 128l72-56"/><path stroke="#a5602f" stroke-width="4" stroke-linecap="round" d="M66 125l70-55"/>`)],
+['Vino hervido',vaso('#7a1526','#a83248',naranja(108,112)+`<path fill="#3a1a10" d="M66 92l8-10 4 10 10-2-6 9 6 9-10-2-4 10-8-10-10 1 6-8-6-8z"/>`,'#d6dfe0')],
+['Pizza de chocolate',pz('#5a2c1a',`<path fill="none" stroke="#8a4a2c" stroke-width="7" stroke-linecap="round" d="M48 84q20-24 40 0t40 0 24 0M46 118q20-24 40 0t40 0 26 0"/>`+pts([[74,64],[122,60],[100,102],[68,140],[132,136]],([x,y])=>`<path fill="#e63b4a" d="M${x} ${y+13}q-17-12-11-22 5-4 11 0 6-4 11 0 6 10-11 22z"/><path fill="#5fa043" d="M${x-7} ${y-10}h14l-7 6z"/>`))]]},
+sinners:{n:'Sinners',h:'De 3 de la tarde a 11:30 de la noche',m:'Sinners%20Microcervecer%C3%ADa%20Pradera%20Quito&query_place_id=ChIJJcxjLnCa1ZER_Mir6EL371E',p:[
+['Hamburguesa',`<rect x="16" y="26" width="168" height="148" rx="20" fill="#b5301f"/><path fill="#fff4df" d="M26 36h148v128H26z"/><path fill="#d94a36" d="M26 36h37v32H26zM100 36h37v32h-37zM63 68h37v32H63zM137 68h37v32h-37zM26 100h37v32H26zM100 100h37v32h-37zM63 132h37v32H63zM137 132h37v32h-37z"/>`+papas(140,120,13)+`<path fill="#5fa043" d="M30 98q-8-14 6-22 0-16 16-18 8-14 24-8 16-8 26 6 16 4 16 20 12 10 4 24 2 16-14 20-8 14-24 8-16 8-26-6-18 0-18-16-12 0-10-8z"/><circle cx="78" cy="94" r="42" fill="#c97a2c"/><circle cx="75" cy="90" r="38" fill="#e59a48"/>`+pts([[62,74],[84,70],[98,88],[74,92],[56,96],[88,108],[68,112]],([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4.5" ry="2.8" fill="#fff0d0" transform="rotate(${x*7} ${x} ${y})"/>`)],
+['Pizza',pz('#ffcf5a',pts([[72,70],[126,66],[64,122],[136,126],[100,104]],([x,y])=>`<path fill="#f3e3c8" stroke="#a88a66" stroke-width="3" d="M${x-14} ${y}q0-14 14-14t14 14l-8 2v11h-12v-11z"/>`)+hoja(100,70,10)+hoja(84,100,-50)+hoja(118,138,40))],
+['Alitas',plato('#33434a')+alita(76,72,-20)+alita(130,86,50)+alita(74,122,200)+alita(122,136,140)+`<circle cx="102" cy="102" r="21" fill="#fff4df"/><circle cx="102" cy="102" r="15" fill="#f7e9b8"/>`],
+['Cerveza artesanal',vaso('#f5a623','#ffd36b',`<path fill="#fff8e8" d="M50 96q-4-22 18-26 10-18 30-8 22-6 28 14 18 8 10 26 6 20-14 26-10 16-28 8-20 8-28-10-20-8-16-30z"/><g fill="#eadfc4"><circle cx="78" cy="92" r="6"/><circle cx="106" cy="84" r="8"/><circle cx="94" cy="116" r="7"/><circle cx="118" cy="110" r="5"/></g>`,'#cfe3e4')]]}};
+let st={paso:'inicio',lugar:'ananke',mesa:[],h:2},msg='';
+const hora=()=>{const m=st.h*30;return 6+Math.floor(m/60)+':'+(m%60?'30':'00')};
+const parte=()=>st.h<2?'de la tarde':'de la noche';
+const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
+const orden=['inicio','cruce','mesa','cuando','final'];
+let dib='',movio=false;
+$('arco').innerHTML=Array.from({length:7},(_,i)=>{const f=i/6,p=`left:${14+f*72}%;top:${31-Math.sin(f*Math.PI)*17}%`;return `<i style="${p}"></i>`+(i%2?'':`<b style="${p}">${6+i/2}:00</b>`)}).join('');
+function luna(){document.body.classList.toggle('guia',st.paso==='cuando'&&!movio);const f=st.h/6,c=st.paso==='cuando'||st.paso==='final';$('luna').style.left=c?14+f*72+'%':'';$('luna').style.top=c?31-Math.sin(f*Math.PI)*17+'%':'';$('nocheC').style.opacity=c?.1+f*.9:'';$('hora').value=st.h;$('hora').setAttribute('aria-valuetext',hora()+' '+parte());$('hl').textContent=hora()+' '+parte()}
+function pinta(){const l=L[st.lugar];
+for(const p of orden){const y=p===st.paso;$(p).classList.toggle('ya',y);$(p).inert=!y}
+if(dib!==st.lugar){dib=st.lugar;$('mesa').className='paso '+st.lugar+(st.paso==='mesa'?' ya':'');$('mt').textContent='¿Qué se te antoja?';$('mh').textContent=l.h;$('mapa1').href=$('mapa2').href='https://www.google.com/maps/search/?api=1&query='+l.m;
+$('platos').innerHTML=l.p.map(([n,d],i)=>`<button type="button" id="p${i}"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="halo" cx="100" cy="100" r="98" fill="#ffd057"/><ellipse cx="104" cy="112" rx="86" ry="82" fill="#0005"/>${d}</svg><span>${n}</span></button>`).join('');
+[...$('platos').children].forEach((b,i)=>b.onclick=()=>{st.mesa=st.mesa.includes(i)?st.mesa.filter(x=>x!==i):[...st.mesa,i];pinta()});
+$('foto').innerHTML=esc(st.lugar)+`<b class="gr">${l.n}</b>`}
+[...$('platos').children].forEach((b,i)=>b.setAttribute('aria-pressed',st.mesa.includes(i)));
+$('aluna').disabled=!st.mesa.length;$('aluna').textContent=st.mesa.length?'Falta la hora':'Toca algo rico';
+luna();
+const c=lista(st.mesa.map(i=>l.p[i][0].toLowerCase()));
+msg=`Teo, miércoles 30, ${hora()} ${parte()}, en ${l.n}. Se me antoja: ${c}.`;
+$('txt').innerHTML=`<b class="gr">Miércoles 30, ${hora()}</b>Con ${c}. Yo pongo el carro. Teo`;
+$('copy').textContent='Copiar para Teo'}
+const ir=p=>{st.paso=p;pinta()};
+$('ma').insertAdjacentHTML('afterbegin',esc('ananke'));$('ms').insertAdjacentHTML('afterbegin',esc('sinners'));
+$('carro').onclick=()=>{$('carro').classList.add('va');setTimeout(()=>{ir('cruce');setTimeout(()=>$('carro').classList.remove('va'),700)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:800)};
+const elige=k=>()=>{if(st.lugar!==k){st.lugar=k;st.mesa=[]}ir('mesa')};
+$('ma').onclick=elige('ananke');$('ms').onclick=elige('sinners');
+$('aluna').onclick=()=>ir('cuando');$('apostal').onclick=()=>ir('final');$('otra').onclick=()=>ir('cruce');
+for(const [p,a] of [['cruce','inicio'],['mesa','cruce'],['cuando','mesa']]){const b=document.createElement('button');b.className='atras';b.type='button';b.setAttribute('aria-label','Volver');b.innerHTML='<svg viewBox="0 0 22 22"><path fill="none" stroke="#fff4df" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M14 3l-8 8 8 8"/></svg>';b.onclick=()=>ir(a);if(p!=='cruce')$(p).append(b)}
+let arr=false;const mueve=e=>{const x=e.clientX/innerWidth;const h=Math.max(0,Math.min(6,Math.round((x-.14)/.72*6)));if(h!==st.h){st.h=h;luna()}};
+$('cuando').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;arr=movio=true;$('cuando').setPointerCapture(e.pointerId);mueve(e);luna()});
+$('cuando').addEventListener('pointermove',e=>{if(arr)mueve(e)});
+for(const t of['pointerup','pointercancel'])$('cuando').addEventListener(t,()=>arr=false);
+$('hora').addEventListener('input',e=>{movio=true;st.h=+e.target.value;luna()});
+$('apostal').addEventListener('click',pinta);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('copy').textContent='Copiado, pégalo en el chat'}catch{$('copy').textContent='No se copió, escríbeme nomás'}};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>st);
+const ini=d=>{if(d?.paso)st=d;pinta()};
+pinta();if(hot?.ready)hot.ready(ini);else ini(hot?.data);
+}
+</script>
+</body>
+</html>
