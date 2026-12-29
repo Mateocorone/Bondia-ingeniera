@@ -91,7 +91,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 @media(hover:hover){.mitad:hover svg{transform:scale(1.02)}.mitad svg{transition:transform .5s}}
 </style>
 <section class="paso" id="cruce">
-<button class="mitad" id="ma" type="button"><span><em><b class="gr">Ananké</b>Pizza, vista y canelazo<br>en Guápulo</em></span></button>
+<button class="mitad" id="ma" type="button"><span><em><b class="gr">Ananké</b>Pizza, lasaña y postres<br>en el Centro</em></span></button>
 <button class="mitad" id="ms" type="button"><span><em><b class="gr">Sinners</b>Burgers y cerveza artesanal<br>en el norte</em></span></button>
 <h2>¿Qué te apetece más?</h2>
 </section>
@@ -110,7 +110,7 @@ svg:has(.foto.si) .dib{opacity:0}.foto{opacity:0;transition:opacity .3s}.foto.si
 #platos button[aria-pressed=true] svg{transform:rotate(-10deg) scale(1.1)}
 #platos button[aria-pressed=true] .halo{opacity:1}
 #platos button[aria-pressed=true] span{background:var(--luz);color:#2a1712}
-#platos span{text-align:center;padding:3px 9px;border-radius:99px}
+#platos span{text-align:center;padding:3px 9px;border-radius:16px}
 @media(min-aspect-ratio:1/1){#platos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #mesa header{text-align:center}
 .mapa{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:inherit;font-weight:700;font-size:16px;text-underline-offset:4px}
@@ -195,13 +195,13 @@ p:pz('#ffcf5a',pts([[72,70],[126,66],[64,122],[136,126],[100,104]],([x,y])=>`<pa
 a:plato('#33434a')+alita(76,72,-20)+alita(130,86,50)+alita(74,122,200)+alita(122,136,140)+`<circle cx="102" cy="102" r="21" fill="#fff4df"/><circle cx="102" cy="102" r="15" fill="#f7e9b8"/>`,
 c:vaso('#f5a623','#ffd36b',`<path fill="#fff8e8" d="M50 96q-4-22 18-26 10-18 30-8 22-6 28 14 18 8 10 26 6 20-14 26-10 16-28 8-20 8-28-10-20-8-16-30z"/><g fill="#eadfc4"><circle cx="78" cy="92" r="6"/><circle cx="106" cy="84" r="8"/><circle cx="94" cy="116" r="7"/><circle cx="118" cy="110" r="5"/></g>`,'#cfe3e4')};
 const L={
-ananke:{n:'Ananké',b:5,h:'De 5 de la tarde a 11 de la noche',m:'Anank%C3%A9%20Gu%C3%A1pulo%20Quito&query_place_id=ChIJW4ODKgua1ZER8CJVpzI_OK8',p:[
-['Pizza a la leña',pz('#ffd465',pts([[70,66],[128,70],[62,118],[104,140],[142,120],[102,98]],([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="#cf3f2b"/><circle cx="${x-3}" cy="${y-3}" r="5" fill="#e8694f"/>`)+hoja(98,58,20)+hoja(82,96,-40)+hoja(128,98,60))],
-['Papas guapuleñas',plato('#c4633f')+papas(100,100,26)+`<path fill="#ffe28a" opacity=".9" d="M62 82q20-24 44-8 26-10 36 14 12 26-14 34-10 20-34 8-30 6-32-20-8-16 0-28z"/>`+pts([[80,90],[112,84],[126,108],[92,118]],([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#5fa043"/><circle cx="${x+12}" cy="${y+6}" r="5" fill="#cf3f2b"/>`)],
+ananke:{n:'Ananké',b:4,h:'De 11:30 de la mañana a 9 de la noche',m:'Anank%C3%A9%20San%20Francisco%20Quito&query_place_id=ChIJ7f-MVACZ1ZERvnhg0Cb3N9o',p:[
+['Pizza Guapuleña',pz('#ffd465',pts([[70,66],[128,70],[62,118],[104,140],[142,120],[102,98]],([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="#cf3f2b"/><circle cx="${x-3}" cy="${y-3}" r="5" fill="#e8694f"/>`)+hoja(98,58,20)+hoja(82,96,-40)+hoja(128,98,60))],
+['Milanesa parmesana',plato()+`<path fill="#b5602c" d="M44 92q4-38 48-42 50-6 66 34 8 40-34 56-48 14-72-12-10-16-8-36z"/><path fill="#ffd98a" d="M56 92q8-28 42-30 38-2 48 26 4 28-30 38-38 8-54-10-8-12-6-24z"/><path fill="none" stroke="#4f8a3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M62 104l18-28 12 40 16-44 12 38 16-26"/>`,[LOCAL.ananke[1]]],
 ['Lasaña de carne',plato()+`<path fill="#8f2a18" d="M56 60h92v84H56z"/><path fill="#cf4a2b" d="M52 56h92v82H52z"/><path fill="#ffd98a" d="M58 60h80l2 60q-10 12-20 2-10 16-24 0-14 12-22-2-10 6-16-4z"/><path fill="#d98a3d" opacity=".6" d="M72 74q14-8 24 2-10 12-24-2zM106 92q12-10 24 2-12 10-24-2z"/>`+hoja(96,84,30)+hoja(110,78,-30)],
-['Canelazo guapuleño',vaso('#e8902e','#ffbe66',`<path stroke="#7a3f1d" stroke-width="13" stroke-linecap="round" d="M66 128l72-56"/><path stroke="#a5602f" stroke-width="4" stroke-linecap="round" d="M66 125l70-55"/>`)],
-['Vino hervido',vaso('#7a1526','#a83248',naranja(108,112)+`<path fill="#3a1a10" d="M66 92l8-10 4 10 10-2-6 9 6 9-10-2-4 10-8-10-10 1 6-8-6-8z"/>`,'#d6dfe0')],
-['Pizza de chocolate',pz('#5a2c1a',`<path fill="none" stroke="#8a4a2c" stroke-width="7" stroke-linecap="round" d="M48 84q20-24 40 0t40 0 24 0M46 118q20-24 40 0t40 0 26 0"/>`+pts([[74,64],[122,60],[100,102],[68,140],[132,136]],([x,y])=>`<path fill="#e63b4a" d="M${x} ${y+13}q-17-12-11-22 5-4 11 0 6-4 11 0 6 10-11 22z"/><path fill="#5fa043" d="M${x-7} ${y-10}h14l-7 6z"/>`))]]},
+['Pizza Burrata Bold',pz('#e2583a',`<circle cx="100" cy="98" r="27" fill="#fffaf0"/><path fill="#e9dfcf" d="M86 100q14 14 30-2-4 20-18 18-10-4-12-16z"/>`+pts([[58,76],[142,74],[64,132],[138,134]],([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#a8231a"/><circle cx="${x+17}" cy="${y+8}" r="6" fill="#33402a"/>`)+hoja(98,52,15)+hoja(102,148,-20)+hoja(150,104,70))],
+['Chocolate caliente con queso',vaso('#4a2214','#7a4128',`<path fill="#fff1c4" d="M74 84l20-8 8 18-20 8zM100 104l20-4 4 18-20 4zM76 114l14-2 2 14-14 2z"/>`,'#f0e4d0')],
+['Chocotorta',plato()+`<path fill="#2e140c" d="M50 70h100v66H50z"/><path fill="#f3dfc0" d="M50 82h100v9H50zM50 102h100v9H50zM50 121h100v7H50z"/><path fill="#5a2c1a" d="M46 56h108v18q-8 10-16 0-8 12-18 0-10 14-20 0-10 10-18 0-10 12-20 0-8 8-16 0z"/><circle cx="100" cy="52" r="10" fill="#c92a3a"/>`]]},
 sinners:{n:'Sinners',b:4,h:'De 3 de la tarde a 11:30 de la noche',m:'Sinners%20Microcervecer%C3%ADa%20Pradera%20Quito&query_place_id=ChIJJcxjLnCa1ZER_Mir6EL371E',p:[
 ['Dark Soul Burger',DB.b,rp('e3882b0b-736a-4c2d-8c20-633fee83927d-1676667599491')],
 ['Bacon Cheese Burger',DB.b,rp('e359e9ef-d76b-45fe-ae59-a94cf4043cba-1676667656450')],
@@ -215,7 +215,7 @@ const hora=()=>{const m=st.h*30;return L[st.lugar].b+Math.floor(m/60)+':'+(m%60?
 const parte=()=>t()<7?'de la tarde':'de la noche';
 const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
 const orden=['inicio','cruce','mesa','cuando','final'];
-const an=['pizza','papas','lasana','canelazo','vino','chocolate'];L.ananke.p.forEach((x,i)=>x[2]=['fotos/ananke-'+an[i]+'.jpg']);
+const an=['guapulena','milanesa','lasana','burrata','chocolate','chocotorta'];L.ananke.p.forEach((x,i)=>x[2]=['fotos/ananke-'+an[i]+'.jpg',...(x[2]||[])]);
 const dibujo=(d,q)=>`<svg viewBox="0 0 200 200" aria-hidden="true"><circle class="halo" cx="100" cy="100" r="98" fill="#ffd057"/><ellipse cx="104" cy="112" rx="86" ry="82" fill="#0005"/><g class="dib">${d}</g>${q?`<g class="foto"><clipPath id="rd"><circle cx="100" cy="100" r="82"/></clipPath><circle cx="100" cy="100" r="88" fill="#fff4df"/><image href="${q[0]}" data-s="${q.join('|')}" x="17" y="17" width="166" height="166" preserveAspectRatio="xMidYMid slice" clip-path="url(#rd)" onload="this.parentNode.classList.add('si')" onerror="otraFoto(this)"/></g>`:''}</svg>`;
 let dib='',movio=false;
 
